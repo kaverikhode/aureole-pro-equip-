@@ -31,25 +31,25 @@ export default function EnquiryForm({ product = "" }: { product?: string }) {
   }
 
   const mail = `mailto:${SITE.email}?subject=${encodeURIComponent("Website enquiry")}`;
-  const L = "mb-1 block text-sm font-semibold text-brand-dark";
+  const L = "mb-1.5 block text-[12px] font-bold uppercase tracking-[.12em] text-slate-600";
   return (
-    <form onSubmit={onSubmit} noValidate className="grid gap-4">
-      <div className="grid gap-4 sm:grid-cols-2">
+    <form onSubmit={onSubmit} noValidate className="grid gap-5">
+      <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label className={L} htmlFor="name">Name *</label>
           <input id="name" name="name" className="field" aria-invalid={!!errors.name} />
-          {errors.name && <p className="mt-1 text-sm text-red-700">{errors.name}</p>}
+          {errors.name && <p className="mt-1.5 text-[13px] text-red-700">{errors.name}</p>}
         </div>
         <div>
-          <label className={L} htmlFor="company">Company Name</label>
+          <label className={L} htmlFor="company">Company</label>
           <input id="company" name="company" className="field" />
         </div>
       </div>
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label className={L} htmlFor="email">Email *</label>
           <input id="email" name="email" type="email" className="field" aria-invalid={!!errors.email} />
-          {errors.email && <p className="mt-1 text-sm text-red-700">{errors.email}</p>}
+          {errors.email && <p className="mt-1.5 text-[13px] text-red-700">{errors.email}</p>}
         </div>
         <div>
           <label className={L} htmlFor="phone">Phone</label>
@@ -64,16 +64,17 @@ export default function EnquiryForm({ product = "" }: { product?: string }) {
         </select>
       </div>
       <div>
-        <label className={L} htmlFor="message">Message *</label>
-        <textarea id="message" name="message" rows={5} className="field resize-y" aria-invalid={!!errors.message} />
-        {errors.message && <p className="mt-1 text-sm text-red-700">{errors.message}</p>}
+        <label className={L} htmlFor="message">Requirement / Message *</label>
+        <textarea id="message" name="message" rows={5} className="field resize-y" aria-invalid={!!errors.message} placeholder="Application, capacity, media, or any specific requirement..." />
+        {errors.message && <p className="mt-1.5 text-[13px] text-red-700">{errors.message}</p>}
       </div>
-      <div>
+      <div className="flex items-center gap-4 pt-1">
         <button className="btn-g" disabled={state === "sending"}>{state === "sending" ? "Sending..." : "Send Enquiry"}</button>
+        <p className="text-[12px] text-slate-500">We usually respond within 1 business day.</p>
       </div>
       <div role="status" aria-live="polite">
-        {state === "ok" && <p className="rounded bg-green-50 border border-green-200 p-3 text-sm text-green-800">Thank you. Your enquiry has been sent and our team will be in touch.</p>}
-        {state === "fail" && <p className="rounded bg-red-50 border border-red-200 p-3 text-sm text-red-800">{failMsg} Please <a className="underline font-semibold" href={mail}>email us directly</a> or call <a className="underline font-semibold" href={SITE.phoneHref}>{SITE.phone}</a>.</p>}
+        {state === "ok" && <p className="bg-green-50 border border-green-200 p-4 text-[14px] text-green-800">Thank you. Your enquiry has been sent and our team will be in touch.</p>}
+        {state === "fail" && <p className="bg-red-50 border border-red-200 p-4 text-[14px] text-red-800">{failMsg} Please <a className="underline font-semibold" href={mail}>email us directly</a> or call <a className="underline font-semibold" href={SITE.phoneHref}>{SITE.phone}</a>.</p>}
       </div>
     </form>
   );

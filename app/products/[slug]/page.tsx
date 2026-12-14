@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -31,52 +31,66 @@ export default function ProductPage({ params }: Props) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
-      <PageHead title={p.name} sub={p.category} crumbs={[{ label: "Home", href: "/" }, { label: "Products", href: "/products" }, { label: p.name }]} />
+      <PageHead title={p.name} sub={p.summary} crumbs={[{ label: "Home", href: "/" }, { label: "Products", href: "/products" }, { label: p.name }]} label={p.category} />
 
-      <section className="py-16">
-        <div className="wrap grid gap-12 lg:grid-cols-2 items-start">
-          <div className="rounded-md border bg-white p-6 shadow-sm g-top">
-            <div className="relative aspect-[4/3]">
-              <Image src={p.image} alt={p.name} fill className="object-contain" sizes="(max-width: 1024px) 100vw, 50vw" priority />
+      <section className="py-14 lg:py-20">
+        <div className="wrap grid gap-10 lg:grid-cols-12 items-start">
+          <div className="lg:col-span-6">
+            <div className="img-frame bg-[#f6f8fa] border border-slate-200">
+              <div className="relative aspect-[4/3]">
+                <Image src={p.image} alt={p.name} fill className="object-contain p-8" sizes="(max-width: 1024px) 100vw, 50vw" priority />
+              </div>
+            </div>
+            <div className="grid grid-cols-3 gap-px bg-slate-200 border border-t-0 border-slate-200">
+              {[{ k: "Category", v: p.category }, { k: "Manufacturer", v: "Aureole" }, { k: "Supply", v: "India & Export" }].map((m) => (
+                <div key={m.k} className="bg-white px-4 py-4">
+                  <p className="text-[10px] font-bold uppercase tracking-[.16em] text-slate-500">{m.k}</p>
+                  <p className="mt-1 text-[13px] font-semibold text-brand-dark">{m.v}</p>
+                </div>
+              ))}
             </div>
           </div>
-          <div>
-            <p className="eyebrow">{p.category}</p>
-            <h2 className="mt-2 font-heading text-3xl font-extrabold text-brand-dark">Overview</h2>
-            <p className="mt-4 text-slate-600 leading-relaxed text-lg">{p.summary}</p>
+          <div className="lg:col-span-6 lg:pl-4">
+            <p className="eyebrow">Product overview</p>
+            <h2 className="mt-4 font-heading text-3xl font-extrabold text-brand-dark leading-tight">{p.name}</h2>
+            <p className="mt-5 text-[16px] leading-8 text-slate-600">{p.summary}</p>
 
-            <h3 className="mt-8 font-heading text-xl font-bold text-brand-dark">Applications</h3>
-            <ul className="mt-4 space-y-3">
-              {p.applications.map((a) => (
-                <li key={a} className="flex items-start gap-3 text-slate-700"><CheckCircle2 className="h-5 w-5 shrink-0 text-brand mt-0.5" aria-hidden />{a}</li>
-              ))}
-            </ul>
+            <div className="mt-8 border-t border-slate-200 pt-7">
+              <h3 className="text-[11px] font-bold uppercase tracking-[.18em] text-brand-dark">Typical applications</h3>
+              <ul className="mt-4 grid sm:grid-cols-2 gap-3">
+                {p.applications.map((a) => (
+                  <li key={a} className="flex items-start gap-3 text-[14px] text-slate-700"><CheckCircle2 className="h-4.5 w-4.5 shrink-0 text-brand mt-0.5" aria-hidden />{a}</li>
+                ))}
+              </ul>
+            </div>
 
-            <div className="mt-8 rounded-md bg-brand-pale/60 border border-brand/10 p-5">
-              <p className="text-sm text-slate-700"><span className="font-semibold text-brand-dark">Note:</span> Technical specifications and configurations are available on request. Contact our team for detailed requirements.</p>
+            <div className="mt-8 border-l-2 border-brand bg-brand-pale/40 px-5 py-4">
+              <p className="text-[13px] leading-6 text-slate-700"><span className="font-semibold text-brand-dark">Specifications on request.</span> Configurations, capacity and documentation can be discussed based on your process requirement.</p>
             </div>
 
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href={`/contact?product=${p.slug}`} className="btn-g">Enquire Now <ArrowRight className="h-4 w-4" aria-hidden /></Link>
+              <Link href={`/contact?product=${p.slug}`} className="btn-g">Enquire about this product <ArrowRight className="h-4 w-4" aria-hidden /></Link>
               <Link href="/products" className="btn-g-o">All Products</Link>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="bg-alt py-16">
-        <div className="wrap grid gap-12 lg:grid-cols-2">
-          <div>
+      <section className="bg-alt border-y border-slate-200 py-16">
+        <div className="wrap grid gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-5">
             <p className="eyebrow">Product Enquiry</p>
-            <h2 className="mt-2 font-heading text-2xl font-extrabold text-brand-dark md:text-3xl">Enquire about {p.name}</h2>
-            <p className="mt-3 text-slate-600">Share your requirement and our team will get back to you with the right solution.</p>
-            <div className="mt-6 space-y-3 text-sm text-slate-700">
-              <p><span className="font-semibold">Phone:</span> <a className="text-brand hover:underline" href={SITE.phoneHref}>{SITE.phone}</a></p>
-              <p><span className="font-semibold">Email:</span> <a className="text-brand hover:underline" href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+            <h2 className="mt-4 font-heading text-2xl sm:text-3xl font-extrabold text-brand-dark">Discuss your requirement.</h2>
+            <p className="mt-4 text-[15px] leading-7 text-slate-600 max-w-md">Share application details, capacity and operating needs. We will respond with the right configuration.</p>
+            <div className="mt-8 space-y-4 border-t border-slate-200 pt-6 text-[14px]">
+              <div><p className="text-[10px] font-bold uppercase tracking-[.16em] text-slate-500">Phone</p><a className="mt-1 block font-semibold text-brand-dark hover:text-brand" href={SITE.phoneHref}>{SITE.phone}</a></div>
+              <div><p className="text-[10px] font-bold uppercase tracking-[.16em] text-slate-500">Email</p><a className="mt-1 block font-semibold text-brand-dark hover:text-brand break-all" href={`mailto:${SITE.email}`}>{SITE.email}</a></div>
             </div>
           </div>
-          <div className="rounded-md border bg-white p-6 shadow-sm">
-            <EnquiryForm product={p.slug} />
+          <div className="lg:col-span-7">
+            <div className="bg-white border border-slate-200 p-6 sm:p-8">
+              <EnquiryForm product={p.slug} />
+            </div>
           </div>
         </div>
       </section>
@@ -84,14 +98,14 @@ export default function ProductPage({ params }: Props) {
       {related.length > 0 && (
         <section className="py-16">
           <div className="wrap">
-            <div className="flex items-end justify-between gap-4 mb-8">
+            <div className="flex items-end justify-between gap-4 mb-8 border-b border-slate-200 pb-6">
               <div>
-                <p className="eyebrow">Related Products</p>
-                <h2 className="mt-2 font-heading text-2xl font-extrabold text-brand-dark">You May Also Need</h2>
+                <p className="eyebrow">Related products</p>
+                <h2 className="mt-3 font-heading text-2xl font-extrabold text-brand-dark">More in {p.category.toLowerCase()}</h2>
               </div>
-              <Link href="/products" className="text-sm font-bold text-brand hover:underline">View all</Link>
+              <Link href="/products" className="text-[13px] font-bold text-brand-dark hover:text-brand">View all</Link>
             </div>
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{related.map((r) => <ProductCard key={r.slug} p={r} />)}</div>
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{related.map((r, i) => <ProductCard key={r.slug} p={r} index={i} />)}</div>
           </div>
         </section>
       )}

@@ -1,31 +1,38 @@
 import Link from "next/link";
 
-export default function PageHead({ title, sub, crumbs }: { title: string; sub?: string; crumbs?: { label: string; href?: string }[] }) {
+export default function PageHead({ title, sub, crumbs, label = "Aureole Process Equipment" }: { title: string; sub?: string; crumbs?: { label: string; href?: string }[]; label?: string }) {
   return (
-    <div className="relative overflow-hidden bg-brand-dark text-white">
-      <div className="absolute inset-0 opacity-20" style={{ backgroundImage: "radial-gradient(circle at 20% 50%, #01c2fb 0, transparent 40%), radial-gradient(circle at 80% 20%, #1d69b0 0, transparent 35%)" }} />
-      <div className="absolute right-0 top-0 h-full w-1/3 bg-gradient-to-l from-brand/30 to-transparent" aria-hidden />
-      <div className="wrap relative py-14 md:py-20">
-        <div className="flex items-center gap-3 mb-4">
-          <span className="slant-mark" aria-hidden />
-          <p className="text-xs font-bold uppercase tracking-[.18em] text-brand-light">Aureole Process Equipment</p>
-        </div>
-        <h1 className="font-heading text-3xl font-extrabold text-white md:text-5xl max-w-4xl">{title}</h1>
-        {sub && <p className="mt-4 max-w-2xl text-slate-200 text-base md:text-lg">{sub}</p>}
+    <div className="relative overflow-hidden bg-[#f3f6f8] border-b border-slate-200">
+      <div className="absolute inset-0 grid-lines opacity-60" aria-hidden />
+      <div className="absolute right-0 top-0 h-full w-[28%] bg-brand-dark/[0.03] border-l border-slate-200/70 hidden md:block" aria-hidden />
+      <div className="wrap relative py-12 md:py-16">
         {crumbs && (
-          <nav aria-label="Breadcrumb" className="mt-6 text-sm text-slate-300">
+          <nav aria-label="Breadcrumb" className="mb-6 text-[12px] text-slate-500">
             <ol className="flex flex-wrap items-center gap-2">
               {crumbs.map((c, i) => (
                 <li key={i} className="flex items-center gap-2">
-                  {i > 0 && <span aria-hidden>/</span>}
-                  {c.href ? <Link href={c.href} className="hover:text-white underline-offset-4 hover:underline">{c.label}</Link> : <span className="text-white">{c.label}</span>}
+                  {i > 0 && <span aria-hidden className="text-slate-300">/</span>}
+                  {c.href ? <Link href={c.href} className="hover:text-brand transition-colors">{c.label}</Link> : <span className="text-slate-700 font-medium">{c.label}</span>}
                 </li>
               ))}
             </ol>
           </nav>
         )}
+        <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-8">
+            <p className="eyebrow mb-4">{label}</p>
+            <h1 className="font-heading text-4xl font-extrabold leading-[1.06] tracking-tight text-brand-dark md:text-5xl max-w-4xl">{title}</h1>
+          </div>
+          {sub && (
+            <div className="lg:col-span-4 lg:border-l lg:border-slate-300 lg:pl-8">
+              <p className="text-[15px] leading-7 text-slate-600 max-w-md">{sub}</p>
+            </div>
+          )}
+        </div>
       </div>
-      <div className="h-1 w-full" style={{ background: "linear-gradient(90deg,#01c2fb,#1d69b0)" }} />
+      <div className="h-[3px] w-full bg-brand-dark">
+        <div className="h-full w-28 bg-brand-light" />
+      </div>
     </div>
   );
 }

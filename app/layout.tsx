@@ -1,9 +1,8 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import { Inter, Manrope } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { MessageCircle } from "lucide-react";
 import { SITE } from "@/lib/data";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
@@ -35,16 +34,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main>{children}</main>
         <Footer />
-        <a
-          href={`${SITE.whatsapp}?text=${encodeURIComponent("Hello Aureole, I have an equipment enquiry.")}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Chat on WhatsApp"
-          className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-3 text-sm font-bold text-white shadow-lg transition hover:scale-105"
-        >
-          <MessageCircle className="h-4 w-4" aria-hidden />
-          <span className="hidden sm:inline">WhatsApp</span>
-        </a>
       </body>
     </html>
   );

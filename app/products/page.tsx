@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import PageHead from "@/components/PageHead";
 import ProductBrowser from "@/components/ProductBrowser";
 import CTA from "@/components/CTA";
@@ -12,16 +12,16 @@ export default function Products() {
   return (
     <>
       <PageHead
-        title="Our Products"
-        sub="Manufacturer and supplier of autoclaves, sterilizers and process equipment for pharmaceutical and industrial applications."
+        title="Products"
+        sub="Autoclaves, sterilizers and process equipment manufactured for pharmaceutical, biotech and industrial applications."
         crumbs={[{ label: "Home", href: "/" }, { label: "Products" }]}
       />
-      <section className="py-16">
+      <section className="py-14 lg:py-16">
         <div className="wrap">
           <ProductBrowser />
         </div>
       </section>
-      <CTA title="Need the Right Equipment?" sub="Tell us your application and requirements — our team will help you choose the right solution." />
+      <CTA title="Need help selecting equipment?" sub="Tell us your application, capacity and operating conditions. We will guide you to the right solution." />
     </>
   );
 }

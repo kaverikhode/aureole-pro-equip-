@@ -9,10 +9,14 @@ const config: Config = {
         alt: "#f4f7fa",
       },
       fontFamily: {
-        sans: ["Manrope", "ui-sans-serif", "system-ui", "sans-serif"],
-        heading: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
+        sans: ["var(--font-manrope)", "ui-sans-serif", "system-ui", "sans-serif"],
+        heading: ["var(--font-inter)", "ui-sans-serif", "system-ui", "sans-serif"],
       },
-      boxShadow: { card: "0 10px 30px -12px rgba(0,21,41,.18)" },
+      boxShadow: {
+        card: "0 8px 24px -14px rgba(0,21,41,.22)",
+        hard: "6px 6px 0 0 rgba(0,21,41,.06)",
+      },
+      letterSpacing: { tightish: "-0.02em" },
     },
   },
   plugins: [],

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import { Settings2, Wrench, Cpu, Users } from "lucide-react";
 import Image from "next/image";
 import PageHead from "@/components/PageHead";
@@ -21,27 +21,36 @@ const ITEMS = [
 export default function Infrastructure() {
   return (
     <>
-      <PageHead title="Infrastructure & Capabilities" sub="The engineering and manufacturing foundation behind our equipment." crumbs={[{ label: "Home", href: "/" }, { label: "Infrastructure" }]} />
-      <section className="py-20">
-        <div className="wrap grid items-center gap-12 lg:grid-cols-2">
-          <Reveal>
-            <p className="eyebrow">Our Capabilities</p>
-            <h2 className="mt-2 font-heading text-3xl font-extrabold text-brand-dark">Built to <span className="gt">Deliver</span></h2>
-            <p className="mt-5 text-slate-600 leading-relaxed">Aureole Process Equipment combines engineering know-how, manufacturing capability and a skilled team to produce dependable process equipment for pharmaceutical and industrial applications.</p>
-            <div className="mt-8 grid gap-5 sm:grid-cols-2">
-              {ITEMS.map((it) => (
-                <div key={it.title} className="flex gap-4">
+      <PageHead title="Infrastructure & Capabilities" sub="The engineering, manufacturing and team capability behind every Aureole unit." crumbs={[{ label: "Home", href: "/" }, { label: "Infrastructure" }]} />
+      <section className="py-16 lg:py-20">
+        <div className="wrap grid gap-10 lg:grid-cols-12 items-start">
+          <Reveal className="lg:col-span-6">
+            <p className="eyebrow">Our capabilities</p>
+            <h2 className="mt-4 font-heading text-3xl sm:text-4xl font-extrabold text-brand-dark leading-[1.1]">Built to deliver.</h2>
+            <p className="mt-5 text-[15px] leading-7 text-slate-600 max-w-xl">Aureole Process Equipment combines engineering know-how, manufacturing capability and a skilled team to produce dependable process equipment for pharmaceutical and industrial applications.</p>
+            <div className="mt-8 space-y-0 border-t border-slate-200">
+              {ITEMS.map((it, i) => (
+                <div key={it.title} className="flex gap-5 py-6 border-b border-slate-200">
                   <div className="g-ico shrink-0"><it.icon className="h-5 w-5" aria-hidden /></div>
                   <div>
-                    <h3 className="font-heading font-bold text-brand-dark">{it.title}</h3>
-                    <p className="mt-1 text-sm text-slate-600 leading-relaxed">{it.text}</p>
+                    <div className="flex items-baseline gap-3">
+                      <span className="section-no">0{i + 1}</span>
+                      <h3 className="font-heading text-lg font-bold text-brand-dark">{it.title}</h3>
+                    </div>
+                    <p className="mt-2 text-[14px] leading-7 text-slate-600">{it.text}</p>
                   </div>
                 </div>
               ))}
             </div>
           </Reveal>
-          <Reveal delay={0.1}>
-            <Image src={ABOUT_IMAGE} alt="Aureole manufacturing infrastructure" width={700} height={520} className="rounded-md shadow-card w-full object-cover" />
+          <Reveal delay={0.1} className="lg:col-span-6">
+            <div className="img-frame aspect-[4/5] border border-slate-200">
+              <Image src={ABOUT_IMAGE} alt="Aureole manufacturing infrastructure" fill className="object-cover" sizes="(max-width: 1024px) 100vw, 50vw" />
+            </div>
+            <div className="grid grid-cols-2 gap-px bg-slate-200 border border-t-0 border-slate-200">
+              <div className="bg-white px-5 py-5"><p className="text-[10px] font-bold uppercase tracking-[.16em] text-slate-500">Location</p><p className="mt-1 text-[14px] font-semibold text-brand-dark">Malegaon MIDC, Nashik</p></div>
+              <div className="bg-white px-5 py-5"><p className="text-[10px] font-bold uppercase tracking-[.16em] text-slate-500">Focus</p><p className="mt-1 text-[14px] font-semibold text-brand-dark">Pharma & industrial equipment</p></div>
+            </div>
           </Reveal>
         </div>
       </section>
