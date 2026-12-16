@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 import { useState } from "react";
 import { PRODUCTS, SITE } from "@/lib/data";
 
@@ -31,7 +31,7 @@ export default function EnquiryForm({ product = "" }: { product?: string }) {
   }
 
   const mail = `mailto:${SITE.email}?subject=${encodeURIComponent("Website enquiry")}`;
-  const L = "mb-1.5 block text-[12px] font-bold uppercase tracking-[.12em] text-slate-600";
+  const L = "mb-2 block text-[10px] font-black font-heading uppercase tracking-[0.18em] text-slate-500";
   return (
     <form onSubmit={onSubmit} noValidate className="grid gap-5">
       <div className="grid gap-5 sm:grid-cols-2">
@@ -68,12 +68,12 @@ export default function EnquiryForm({ product = "" }: { product?: string }) {
         <textarea id="message" name="message" rows={5} className="field resize-y" aria-invalid={!!errors.message} placeholder="Application, capacity, media, or any specific requirement..." />
         {errors.message && <p className="mt-1.5 text-[13px] text-red-700">{errors.message}</p>}
       </div>
-      <div className="flex items-center gap-4 pt-1">
-        <button className="btn-g" disabled={state === "sending"}>{state === "sending" ? "Sending..." : "Send Enquiry"}</button>
+      <div className="flex flex-wrap items-center gap-4 pt-1">
+        <button className="btn-g" disabled={state === "sending"}>{state === "sending" ? "Sending..." : "Send Enquiry"} </button>
         <p className="text-[12px] text-slate-500">We usually respond within 1 business day.</p>
       </div>
       <div role="status" aria-live="polite">
-        {state === "ok" && <p className="bg-green-50 border border-green-200 p-4 text-[14px] text-green-800">Thank you. Your enquiry has been sent and our team will be in touch.</p>}
+        {state === "ok" && <p className="bg-aureole-surface border border-aureole-cyan/20 p-4 text-[14px] text-aureole-deep">Thank you. Your enquiry has been sent and our team will be in touch.</p>}
         {state === "fail" && <p className="bg-red-50 border border-red-200 p-4 text-[14px] text-red-800">{failMsg} Please <a className="underline font-semibold" href={mail}>email us directly</a> or call <a className="underline font-semibold" href={SITE.phoneHref}>{SITE.phone}</a>.</p>}
       </div>
     </form>
