@@ -20,10 +20,10 @@ const config: Config = {
         },
       },
       fontFamily: {
-        sans: ["var(--font-manrope)", "Manrope", "ui-sans-serif", "system-ui", "sans-serif"],
-        heading: ["var(--font-inter)", "Inter", "ui-sans-serif", "system-ui", "sans-serif"],
-        questrial: ["var(--font-questrial)", "Levenim MT", "Questrial", "sans-serif"],
-        bebas: ["var(--font-bebas)", "Bebas Neue", "cursive"],
+        sans: ["var(--font-jakarta)", "Plus Jakarta Sans", "ui-sans-serif", "system-ui", "sans-serif"],
+        heading: ["var(--font-jakarta)", "Plus Jakarta Sans", "ui-sans-serif", "system-ui", "sans-serif"],
+        questrial: ["var(--font-jakarta)", "Plus Jakarta Sans", "sans-serif"],
+        bebas: ["var(--font-jakarta)", "Plus Jakarta Sans", "sans-serif"],
       },
       boxShadow: {
         card: "0 10px 30px -12px rgba(0,21,41,.18)",

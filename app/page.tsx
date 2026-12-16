@@ -2,7 +2,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, CheckCircle2 } from "lucide-react";
 import Reveal, { RevealItem, RevealStagger } from "@/components/Reveal";
 import { ABOUT_IMAGE, CAPABILITIES, CLIENTS, DIRECTOR_IMAGE, INDUSTRIES, PRODUCTS, SITE } from "@/lib/data";
@@ -15,8 +15,6 @@ export default function Home() {
   const rest = PRODUCTS.slice(1);
   const heroRef = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
-  const mediaY = useTransform(scrollYProgress, [0, 1], ["0%", "10%"]);
   const [heroIdx, setHeroIdx] = useState(0);
   useEffect(() => {
     if (reduce || HERO_CHAMBERS.length < 2) return;
@@ -27,13 +25,18 @@ export default function Home() {
 
   return (
     <>
-      {/* HERO: clean white, single chamber image */}
-      <section ref={heroRef} className="relative overflow-hidden bg-white">
+      {/* HERO */}
+      <section ref={heroRef} className="relative overflow-hidden bg-[linear-gradient(180deg,#f7fcff_0%,#ffffff_55%,#f3f9fd_100%)]">
+        <div className="absolute inset-0 pointer-events-none" aria-hidden>
+          <div className="absolute -top-24 -left-20 h-72 w-72 rounded-full bg-[#00b7f1]/10 blur-3xl hero-drift" />
+          <div className="absolute top-24 right-[10%] h-64 w-64 rounded-full bg-[#1d69b0]/10 blur-3xl hero-drift-slow" />
+          <div className="absolute inset-0 opacity-[0.35]" style={{ backgroundImage: "radial-gradient(rgba(0,121,172,0.16) 1px, transparent 1px)", backgroundSize: "26px 26px" }} />
+        </div>
         <div className="wrap relative">
-          <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center min-h-[min(72vh,640px)] py-8 lg:py-10">
+          <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center min-h-[min(74vh,680px)] py-10 lg:py-12">
             {/* Left: copy */}
             <div className="lg:col-span-6 xl:col-span-6 max-w-2xl">
-              <motion.p initial={reduce ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }} className="inline-flex items-center gap-3 text-[12px] font-medium tracking-[0.06em] text-[#0079ac] mb-6">
+              <motion.p initial={reduce ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }} className="inline-flex items-center gap-3 text-[13px] font-medium tracking-[0.03em] text-[#0079ac] mb-6">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#00b7f1]" aria-hidden />
                 Pharma equipment
               </motion.p>
@@ -51,20 +54,49 @@ export default function Home() {
                 <Link href="/products" className="inline-flex items-center rounded-lg px-7 py-3.5 text-[14px] font-medium text-white bg-[#0079ac] shadow-[0_10px_24px_-12px_rgba(0,121,172,.55)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#006a96]">
                   Explore products
                 </Link>
+                <Link href="/contact" className="inline-flex items-center rounded-lg px-7 py-3.5 text-[14px] font-medium text-[#001730] border border-slate-200 bg-white/80 backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#00b7f1]/50 hover:text-[#0079ac]">
+                  Contact us
+                </Link>
+              </motion.div>
+
+              <motion.div initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 0.35 }} className="mt-10 flex flex-wrap gap-6 text-[13px] text-slate-500">
+                <span className="inline-flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-[#00b7f1]" />Made in India</span>
+                <span className="inline-flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-[#00b7f1]" />Pharma &amp; industrial</span>
+                <span className="inline-flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-[#00b7f1]" />Custom-built systems</span>
               </motion.div>
             </div>
 
-            {/* Right: SINGLE chamber image (no duplicate, no repeat) */}
+            {/* Right: animated chamber showcase */}
             <motion.div initial={reduce ? false : { opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.16, ease: [0.22, 1, 0.36, 1] }} className="lg:col-span-6 xl:col-span-6 relative">
-              <div className="relative mx-auto max-w-[620px] lg:ml-auto lg:mr-0">
-                <div className="absolute -right-4 -bottom-4 sm:-right-6 sm:-bottom-6 w-[72%] h-[72%] rounded-3xl bg-gradient-to-br from-[#00b7f1]/16 to-[#1d69b0]/8" aria-hidden />
-                <div className="relative rounded-2xl overflow-hidden shadow-[0_24px_60px_-20px_rgba(0,23,48,.22)] border border-slate-100 bg-[linear-gradient(180deg,#f8fcff_0%,#edf6fc_100%)] aspect-[5/4] lg:aspect-[4/4.1] max-h-[500px]">
-                  <motion.div style={reduce ? undefined : { y: mediaY }} className="absolute inset-[6%]">
-                    <Image src={PRODUCTS[5].image} alt="Super heated water spray sterilizer by Aureole Process Equipment" fill priority className="object-contain object-center drop-shadow-[0_18px_28px_rgba(0,23,48,0.18)]" sizes="(max-width: 1024px) 100vw, 50vw" />
-                  </motion.div>
-                  <div className="absolute left-4 bottom-4 bg-white border border-slate-100 rounded-lg px-4 py-3 shadow-sm">
-                    <p className="text-[9px] font-black uppercase tracking-[0.2em] text-[#0079ac]">Featured Equipment</p>
-                    <p className="mt-1 text-[12px] font-semibold text-[#001730]">Super Heated Water Spray Sterilizer</p>
+              <div className="relative mx-auto max-w-[640px] lg:ml-auto lg:mr-0">
+                <div className="absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-[#00b7f1]/12 via-white/0 to-[#1d69b0]/10 blur-2xl" aria-hidden />
+                <div className="relative rounded-[1.75rem] border border-white/70 bg-[linear-gradient(180deg,rgba(255,255,255,0.92)_0%,rgba(232,246,252,0.95)_100%)] shadow-[0_24px_70px_-24px_rgba(0,23,48,.28)] overflow-hidden">
+                  <div className="absolute inset-0" aria-hidden>
+                    <div className="absolute top-6 right-6 h-28 w-28 rounded-full border border-[#00b7f1]/15 hero-spin-slow" />
+                    <div className="absolute top-10 right-10 h-20 w-20 rounded-full border border-[#1d69b0]/10" />
+                    <div className="absolute -bottom-10 -left-10 h-40 w-40 rounded-full bg-[#00b7f1]/10 blur-2xl hero-drift" />
+                    <div className="absolute inset-0 opacity-[0.35]" style={{ backgroundImage: "linear-gradient(rgba(0,121,172,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(0,121,172,0.06) 1px, transparent 1px)", backgroundSize: "28px 28px" }} />
+                  </div>
+                  <div className="relative aspect-[5/4] lg:aspect-[4/4.2] max-h-[520px]">
+                    <div className={reduce ? "absolute inset-[7%]" : "absolute inset-[7%] hero-float"}>
+                      <AnimatePresence mode="wait">
+                        <motion.div key={heroChamber.slug} initial={reduce ? false : { opacity: 0, scale: 0.97, y: 14 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={reduce ? { opacity: 1 } : { opacity: 0, scale: 1.01, y: -10 }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }} className="absolute inset-0">
+                          <Image src={heroChamber.image} alt={heroChamber.name} fill priority={heroIdx === 0} className="object-contain object-center drop-shadow-[0_22px_30px_rgba(0,23,48,0.18)]" sizes="(max-width: 1024px) 100vw, 50vw" />
+                        </motion.div>
+                      </AnimatePresence>
+                    </div>
+                    <div className="pointer-events-none absolute bottom-[6%] left-1/2 h-6 w-[55%] -translate-x-1/2 rounded-[100%] bg-[#001730]/10 blur-md" aria-hidden />
+                  </div>
+                  <div className="relative flex items-center justify-between gap-4 border-t border-slate-200/70 bg-white/70 backdrop-blur-sm px-5 py-4">
+                    <div>
+                      <p className="text-[11px] font-medium tracking-[0.04em] text-[#0079ac]">Featured equipment</p>
+                      <p className="mt-1 text-[13px] font-medium text-[#001730]">{heroChamber.name}</p>
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                      {HERO_CHAMBERS.map((c, i) => (
+                        <button key={c.slug} type="button" aria-label={c.name} onClick={() => setHeroIdx(i)} className={`h-1.5 rounded-full transition-all duration-300 ${i === heroIdx ? "w-6 bg-[#0079ac]" : "w-1.5 bg-slate-300 hover:bg-slate-400"}`} />
+                      ))}
+                    </div>
                   </div>
                 </div>
               </div>

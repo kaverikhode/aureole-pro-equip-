@@ -15,7 +15,7 @@
 
 html { scroll-behavior: smooth; }
 body { @apply bg-white text-slate-600 font-sans antialiased; }
-h1, h2, h3, h4, h5, h6 { @apply font-heading text-aureole-slate tracking-tighter; }
+h1, h2, h3, h4, h5, h6 { @apply font-sans text-aureole-slate tracking-tight font-semibold; }
 img { max-width: 100%; height: auto; display: block; }
 ::selection { background: rgba(0,183,241,0.2); color: var(--brand-navy); }
 /* Offset anchors for fixed floating navbar */
@@ -103,5 +103,13 @@ img { max-width: 100%; height: auto; display: block; }
   background-image: radial-gradient(rgba(0,121,172,.2) 1px, transparent 1px);
   background-size: 14px 14px;
 }
-.section-no { @apply text-[10px] font-black font-heading tracking-[0.2em] text-aureole-blue tabular-nums; }
+.section-no { @apply text-[10px] font-semibold tracking-[0.12em] text-aureole-blue tabular-nums; }
+
+@keyframes hero-float { 0%,100%{ transform: translateY(0px);} 50%{ transform: translateY(-10px);} }
+@keyframes hero-drift { 0%,100%{ transform: translate(0,0) scale(1);} 50%{ transform: translate(-10px,8px) scale(1.03);} }
+@keyframes hero-spin { from{ transform: rotate(0deg);} to{ transform: rotate(360deg);} }
+.hero-float { animation: hero-float 7s ease-in-out infinite; }
+.hero-drift { animation: hero-drift 10s ease-in-out infinite; }
+.hero-drift-slow { animation: hero-drift 14s ease-in-out infinite reverse; }
+.hero-spin-slow { animation: hero-spin 28s linear infinite; }
 
