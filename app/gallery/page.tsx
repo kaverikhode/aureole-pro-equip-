@@ -1,7 +1,6 @@
 ﻿import type { Metadata } from "next";
 import Image from "next/image";
 import PageHead from "@/components/PageHead";
-import CTA from "@/components/CTA";
 import { PRODUCTS, ABOUT_IMAGE, DIRECTOR_IMAGE, HERO_SLIDES } from "@/lib/data";
 
 export const metadata: Metadata = { title: "Gallery", description: "Product and facility images from Aureole Process Equipment." };
@@ -30,7 +29,6 @@ export default function Gallery() {
           ))}
         </div>
       </section>
-      <CTA />
     </>
   );
 }

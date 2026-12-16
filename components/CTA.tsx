@@ -11,7 +11,7 @@ export default function CTA({ title = "Need the right equipment for your process
         <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <p className="eyebrow-line">Project Enquiry</p>
-            <h2 className="mt-5 font-heading text-3xl sm:text-4xl lg:text-5xl font-[950] uppercase tracking-tighter leading-none text-white max-w-3xl">{title}</h2>
+            <h2 className="mt-5 font-sans text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight leading-[1.1] text-white max-w-3xl">{title}</h2>
             <p className="mt-5 max-w-xl text-[15px] font-medium leading-relaxed text-slate-300">{sub}</p>
           </div>
           <div className="lg:col-span-5 lg:flex lg:flex-col lg:items-start lg:pl-8">

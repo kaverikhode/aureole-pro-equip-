@@ -47,7 +47,7 @@ export default function ProductPage({ params }: Props) {
           </div>
           <div className="lg:col-span-6 lg:pl-4">
             <div className="flex items-center gap-4 mb-5"><span className="slant-mark" aria-hidden /><p className="eyebrow">Product Overview</p></div>
-            <h2 className="font-heading text-3xl sm:text-4xl font-[950] uppercase tracking-tighter leading-none text-aureole-slate">{p.name}</h2>
+            <h2 className="font-sans text-3xl sm:text-4xl font-semibold tracking-tight leading-[1.1] text-aureole-slate">{p.name}</h2>
             <p className="mt-6 text-[15px] font-medium leading-relaxed text-slate-500">{p.summary}</p>
 
             <div className="mt-8 border-t border-slate-100 pt-7">
@@ -75,7 +75,7 @@ export default function ProductPage({ params }: Props) {
         <div className="wrap grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <div className="flex items-center gap-4 mb-5"><span className="slant-mark" aria-hidden /><p className="eyebrow">Product Enquiry</p></div>
-            <h2 className="font-heading text-3xl sm:text-4xl font-[950] uppercase tracking-tighter leading-none text-aureole-slate">Discuss your <span className="gt">requirement.</span></h2>
+            <h2 className="font-sans text-3xl sm:text-4xl font-semibold tracking-tight leading-[1.1] text-aureole-slate">Discuss your <span className="gt">requirement.</span></h2>
             <p className="mt-5 text-[15px] font-medium leading-relaxed text-slate-500 max-w-md">Share application details, capacity and operating needs. We will respond with the right configuration.</p>
             <div className="mt-8 space-y-5 border-t border-slate-200 pt-6 text-[14px]">
               <div><p className="text-[10px] font-black uppercase tracking-[0.16em] text-slate-400">Phone</p><a className="mt-1 block font-semibold text-aureole-slate hover:text-aureole-cyan" href={SITE.phoneHref}>{SITE.phone}</a></div>
@@ -96,7 +96,7 @@ export default function ProductPage({ params }: Props) {
             <div className="flex items-end justify-between gap-4 mb-10 border-b border-slate-100 pb-6">
               <div>
                 <div className="flex items-center gap-4 mb-4"><span className="slant-mark" aria-hidden /><p className="eyebrow">Related Products</p></div>
-                <h2 className="font-heading text-2xl sm:text-3xl font-[950] uppercase tracking-tighter leading-none text-aureole-slate">More in {p.category.toLowerCase()}</h2>
+                <h2 className="font-sans text-2xl sm:text-3xl font-semibold tracking-tight leading-[1.1] text-aureole-slate">More in {p.category.toLowerCase()}</h2>
               </div>
               <Link href="/products" className="text-[10px] font-black font-heading uppercase tracking-[0.16em] text-aureole-slate hover:text-aureole-cyan">View all</Link>
             </div>

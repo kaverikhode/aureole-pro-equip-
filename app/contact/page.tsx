@@ -17,7 +17,7 @@ export default function Contact({ searchParams }: { searchParams: { product?: st
         <div className="wrap grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <div className="flex items-center gap-4 mb-5"><span className="slant-mark" aria-hidden /><p className="eyebrow">Enquiry Form</p></div>
-            <h2 className="font-heading text-3xl sm:text-4xl font-[950] uppercase tracking-tighter leading-none text-aureole-slate">Tell us what you <span className="gt">need.</span></h2>
+            <h2 className="font-sans text-3xl sm:text-4xl font-semibold tracking-tight leading-[1.1] text-aureole-slate">Tell us what you <span className="gt">need.</span></h2>
             <p className="mt-4 text-[15px] font-medium leading-relaxed text-slate-500 max-w-xl">Share your application, product interest and any operating details. We’ll get back with a practical response.</p>
             <div className="mt-8 border border-slate-100 bg-white p-6 md:p-8 g-top">
               <EnquiryForm product={searchParams.product} />
@@ -27,7 +27,7 @@ export default function Contact({ searchParams }: { searchParams: { product?: st
           <div className="lg:col-span-5">
             <div className="border border-slate-100 bg-aureole-soft p-7 g-top">
               <div className="flex items-center gap-4 mb-5"><span className="slant-mark" aria-hidden /><p className="eyebrow">Contact Details</p></div>
-              <h2 className="font-heading text-2xl font-black tracking-tight text-aureole-slate">{SITE.short}</h2>
+              <h2 className="font-sans text-2xl font-semibold tracking-tight text-aureole-slate">{SITE.short}</h2>
               <p className="text-[13px] text-slate-500 mt-1">{SITE.name}</p>
 
               <div className="mt-8 space-y-5 text-[14px]">

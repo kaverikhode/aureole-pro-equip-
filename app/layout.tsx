@@ -3,7 +3,6 @@ import { Inter, Manrope, Questrial, Bebas_Neue } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import ScrollProgress from "@/components/ScrollProgress";
 import { SITE } from "@/lib/data";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
@@ -34,7 +33,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${inter.variable} ${manrope.variable} ${questrial.variable} ${bebas.variable}`}>
       <body className="font-sans grain bg-white text-slate-600">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(org) }} />
-        <ScrollProgress />
         <Header />
         <main>{children}</main>
         <Footer />

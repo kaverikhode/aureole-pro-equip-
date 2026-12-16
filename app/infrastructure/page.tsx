@@ -2,7 +2,6 @@
 import { Settings2, Wrench, Cpu, Users } from "lucide-react";
 import Image from "next/image";
 import PageHead from "@/components/PageHead";
-import CTA from "@/components/CTA";
 import Reveal from "@/components/Reveal";
 import { ABOUT_IMAGE } from "@/lib/data";
 
@@ -26,7 +25,7 @@ export default function Infrastructure() {
         <div className="wrap grid gap-12 lg:grid-cols-12 items-start">
           <Reveal className="lg:col-span-6">
             <div className="flex items-center gap-4 mb-5"><span className="slant-mark" aria-hidden /><p className="eyebrow">Our Capabilities</p></div>
-            <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-[950] uppercase tracking-tighter leading-none text-aureole-slate">Built to <span className="gt">deliver.</span></h2>
+            <h2 className="font-sans text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight leading-[1.1] text-aureole-slate">Built to <span className="gt">deliver.</span></h2>
             <p className="mt-6 text-[15px] font-medium leading-relaxed text-slate-500 max-w-xl">Aureole Process Equipment combines engineering know-how, manufacturing capability and a skilled team to produce dependable process equipment for pharmaceutical and industrial applications.</p>
             <div className="mt-8 space-y-0 border-t border-slate-100">
               {ITEMS.map((it, i) => (
@@ -35,7 +34,7 @@ export default function Infrastructure() {
                   <div>
                     <div className="flex items-baseline gap-3">
                       <span className="text-[10px] font-black font-heading tracking-[0.16em] text-aureole-blue">0{i + 1}</span>
-                      <h3 className="font-heading text-xl font-black tracking-tight text-aureole-slate">{it.title}</h3>
+                      <h3 className="font-sans text-xl font-semibold tracking-tight text-aureole-slate">{it.title}</h3>
                     </div>
                     <p className="mt-2 text-[14px] leading-relaxed text-slate-500">{it.text}</p>
                   </div>
@@ -56,7 +55,6 @@ export default function Infrastructure() {
           </Reveal>
         </div>
       </section>
-      <CTA />
     </>
   );
 }

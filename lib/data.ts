@@ -35,12 +35,12 @@ export const PRODUCTS: Product[] = [
 ];
 
 export const INDUSTRIES = [
-  { name: "Pharmaceutical Industry", icon: "Pill", text: "Sterilization and process equipment for drug manufacturing.", image: img("industry/industry1.png") },
-  { name: "Chemical Industry", icon: "FlaskConical", text: "Reliable equipment for chemical processing environments.", image: img("industry/industry2.png") },
-  { name: "Oil & Gas Industry", icon: "Fuel", text: "Engineered solutions for demanding operating conditions.", image: img("industry/industry3.png") },
-  { name: "Steel Industry", icon: "Factory", text: "Equipment built for heavy industrial operations.", image: img("industry/industry4.png") },
-  { name: "Construction Industry", icon: "HardHat", text: "Process equipment for construction-related applications.", image: img("industry/industry5.png") },
-  { name: "Textile Industry", icon: "Shirt", text: "Steam and processing solutions for textile units.", image: img("industry/industry6.png") },
+  { name: "Pharmaceutical Industry", icon: "Pill", text: "Sterilization and process equipment for drug manufacturing.", image: "https://images.unsplash.com/photo-1582719471384-894fbb16e074?auto=format&fit=crop&w=1200&q=80" },
+  { name: "Chemical Industry", icon: "FlaskConical", text: "Reliable equipment for chemical processing environments.", image: "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=1200&q=80" },
+  { name: "Oil & Gas Industry", icon: "Fuel", text: "Engineered solutions for demanding operating conditions.", image: "https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=1200&q=80" },
+  { name: "Steel Industry", icon: "Factory", text: "Equipment built for heavy industrial operations.", image: "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=1200&q=80" },
+  { name: "Construction Industry", icon: "HardHat", text: "Process equipment for construction-related applications.", image: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=80" },
+  { name: "Textile Industry", icon: "Shirt", text: "Steam and processing solutions for textile units.", image: "https://images.unsplash.com/photo-1558171813-4c088753af8f?auto=format&fit=crop&w=1200&q=80" },
 ] as const;
 
 export const STATS = [
@@ -63,4 +63,4 @@ export const HERO_SLIDES = [img("slide01.jpg"), img("slide02.jpg"), img("slide03
 export const ABOUT_IMAGE = img("industry.jpeg");
 export const DIRECTOR_IMAGE = img("director-desk-1.jpg");
 export const DIRECTOR_IMAGE_ALT = img("about2.jpg");
-export const LOGO = "https://aureoleproequip.com/images/logo.png";
+export const LOGO = "/images/Aureole%20process%20equipment%20logo.png";

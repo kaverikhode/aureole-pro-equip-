@@ -18,7 +18,7 @@ export default function ProductCard({ p, index }: { p: Product; index?: number }
         </div>
       </Link>
       <div className="flex flex-1 flex-col p-6 border-t border-slate-100">
-        <h3 className="font-heading text-xl font-black tracking-tight text-aureole-slate leading-snug">
+        <h3 className="font-sans text-xl font-semibold tracking-tight text-aureole-slate leading-snug">
           <Link href={`/products/${p.slug}`} className="hover:text-aureole-cyan transition-colors">{p.name}</Link>
         </h3>
         <p className="mt-3 text-[14px] leading-relaxed text-slate-500 flex-1">{p.summary}</p>

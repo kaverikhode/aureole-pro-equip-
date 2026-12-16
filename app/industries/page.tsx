@@ -1,7 +1,6 @@
 ﻿import type { Metadata } from "next";
 import Image from "next/image";
 import PageHead from "@/components/PageHead";
-import CTA from "@/components/CTA";
 import Reveal from "@/components/Reveal";
 import { INDUSTRIES } from "@/lib/data";
 
@@ -18,7 +17,7 @@ export default function Industries() {
         <div className="wrap">
           <Reveal className="max-w-3xl mb-10">
             <div className="flex items-center gap-4 mb-5"><span className="slant-mark" aria-hidden /><p className="eyebrow">Applications</p></div>
-            <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-[950] uppercase tracking-tighter leading-none text-aureole-slate">Solutions across <span className="gt">industries.</span></h2>
+            <h2 className="font-sans text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight leading-[1.1] text-aureole-slate">Solutions across <span className="gt">industries.</span></h2>
             <p className="mt-5 text-[15px] font-medium leading-relaxed text-slate-500">We supply process and sterilization equipment to pharmaceutical, chemical, oil &amp; gas, marine, construction, textile and research environments in India and abroad.</p>
           </Reveal>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -31,7 +30,7 @@ export default function Industries() {
                     <span className="absolute left-4 top-4 bg-white/95 px-3 py-1.5 text-[9px] font-black tracking-[0.16em] text-aureole-slate">0{i + 1}</span>
                   </div>
                   <div className="p-6">
-                    <h3 className="font-heading text-xl font-black tracking-tight text-aureole-slate">{ind.name}</h3>
+                    <h3 className="font-sans text-xl font-semibold tracking-tight text-aureole-slate">{ind.name}</h3>
                     <p className="mt-2 text-[14px] leading-relaxed text-slate-500">{ind.text}</p>
                   </div>
                 </article>
@@ -40,7 +39,6 @@ export default function Industries() {
           </div>
         </div>
       </section>
-      <CTA title="Serving your industry?" sub="Share your application requirements and we’ll recommend the right process equipment solution." />
     </>
   );
 }

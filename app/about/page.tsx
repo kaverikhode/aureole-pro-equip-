@@ -2,7 +2,6 @@
 import Image from "next/image";
 import { CheckCircle2, Eye, Target, Lightbulb } from "lucide-react";
 import PageHead from "@/components/PageHead";
-import CTA from "@/components/CTA";
 import Reveal from "@/components/Reveal";
 import { ABOUT_IMAGE, DIRECTOR_IMAGE } from "@/lib/data";
 
@@ -29,7 +28,7 @@ export default function About() {
           </Reveal>
           <Reveal delay={0.08} className="lg:col-span-6 lg:pt-4">
             <div className="flex items-center gap-4 mb-5"><span className="slant-mark" aria-hidden /><p className="eyebrow">Company Overview</p></div>
-            <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-[950] uppercase tracking-tighter leading-none text-aureole-slate">A name that stands for <span className="gt">excellence.</span></h2>
+            <h2 className="font-sans text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight leading-[1.1] text-aureole-slate">A name that stands for <span className="gt">excellence.</span></h2>
             <div className="mt-7 g-left pl-6 space-y-4 text-[15px] font-medium leading-relaxed text-slate-500">
               <p>
                 At Aureole Process Equipment we believe in the power of inspiration. Our name "Aureole" draws inspiration from the radiant halo or aura often associated with revered figures in spirituality. It represents our unwavering commitment to excellence and distinction.
@@ -46,7 +45,7 @@ export default function About() {
         <div className="wrap">
           <Reveal className="max-w-2xl mb-10">
             <div className="flex items-center gap-4 mb-5"><span className="slant-mark" aria-hidden /><p className="eyebrow">What Guides Us</p></div>
-            <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-[950] uppercase tracking-tighter leading-none text-aureole-slate">Principles behind the <span className="gt">work.</span></h2>
+            <h2 className="font-sans text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight leading-[1.1] text-aureole-slate">Principles behind the <span className="gt">work.</span></h2>
           </Reveal>
           <div className="grid gap-px bg-slate-100 border border-slate-100 md:grid-cols-3">
             {[
@@ -60,7 +59,7 @@ export default function About() {
                     <div className="g-ico"><v.icon className="h-5 w-5" aria-hidden /></div>
                     <span className="text-[10px] font-black font-heading tracking-[0.2em] text-aureole-blue">0{i + 1}</span>
                   </div>
-                  <h3 className="font-heading text-2xl font-black tracking-tight text-aureole-slate">{v.title}</h3>
+                  <h3 className="font-sans text-2xl font-semibold tracking-tight text-aureole-slate">{v.title}</h3>
                   <p className="mt-3 text-[14px] leading-relaxed text-slate-500">{v.text}</p>
                 </div>
               </Reveal>
@@ -73,7 +72,7 @@ export default function About() {
         <div className="wrap grid gap-12 lg:grid-cols-12 items-start">
           <Reveal className="lg:col-span-5 order-2 lg:order-1">
             <div className="flex items-center gap-4 mb-5"><span className="slant-mark" aria-hidden /><p className="eyebrow">Director's Desk</p></div>
-            <h2 className="font-heading text-3xl sm:text-4xl font-[950] uppercase tracking-tighter leading-none text-aureole-slate">Dr. Kiran Badgujar</h2>
+            <h2 className="font-sans text-3xl sm:text-4xl font-semibold tracking-tight leading-[1.1] text-aureole-slate">Dr. Kiran Badgujar</h2>
             <p className="mt-2 text-[10px] font-black font-heading uppercase tracking-[0.2em] text-aureole-blue">Director</p>
             <div className="mt-7 g-left pl-6 space-y-4 text-[15px] font-medium leading-relaxed text-slate-500">
               <p>It is with great pride and enthusiasm that I address you from the Director's Desk at Aureole Process. Our journey, which began as a visionary dream, has evolved into a thriving reality, radiating the aura of innovation and excellence.</p>
@@ -94,7 +93,7 @@ export default function About() {
         <div className="wrap">
           <Reveal className="max-w-2xl mb-10">
             <div className="flex items-center gap-4 mb-5"><span className="slant-mark" aria-hidden /><p className="eyebrow">Why Choose Us</p></div>
-            <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-[950] uppercase tracking-tighter leading-none text-aureole-slate">Built on trust and <span className="gt">performance.</span></h2>
+            <h2 className="font-sans text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight leading-[1.1] text-aureole-slate">Built on trust and <span className="gt">performance.</span></h2>
           </Reveal>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {WHY_LIST.map((w, i) => (
@@ -108,8 +107,6 @@ export default function About() {
           </div>
         </div>
       </section>
-
-      <CTA />
     </>
   );
 }

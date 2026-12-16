@@ -1,7 +1,6 @@
 ﻿import type { Metadata } from "next";
 import PageHead from "@/components/PageHead";
 import ProductBrowser from "@/components/ProductBrowser";
-import CTA from "@/components/CTA";
 
 export const metadata: Metadata = {
   title: "Our Products",
@@ -21,7 +20,6 @@ export default function Products() {
           <ProductBrowser />
         </div>
       </section>
-      <CTA title="Need help selecting equipment?" sub="Tell us your application, capacity and operating conditions. We will guide you to the right solution." />
     </>
   );
 }
