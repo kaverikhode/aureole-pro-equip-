@@ -52,7 +52,7 @@ export default function Header() {
     <>
       {/* Sticky/fixed navbar: always visible. Default bar at top, animated pill on scroll. */}
       <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${scrolled ? "px-3 sm:px-5 lg:px-8 pt-3" : "px-0 pt-0"}`}>
-        <div className={`mx-auto border transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${scrolled ? "max-w-[1380px] rounded-2xl bg-white border-slate-200/80 shadow-[0_14px_40px_-18px_rgba(0,23,48,.22)]" : "max-w-full rounded-none bg-white border-transparent border-b-slate-100 shadow-none"}`}>
+        <div className={`mx-auto border backdrop-blur-xl transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${scrolled ? "max-w-[1380px] rounded-2xl bg-white/75 border-white/70 shadow-[0_14px_40px_-18px_rgba(0,23,48,.22)]" : "max-w-full rounded-none bg-white/80 border-transparent border-b-slate-100/70 shadow-none"}`}>
           {/* Top contact strip: visible at top, hidden on scroll */}
           <div className={`overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] border-b border-slate-100/80 ${scrolled ? "max-h-0 opacity-0 border-transparent" : "max-h-10 opacity-100"}`}>
             <div className="mx-auto max-w-[1600px] px-6 sm:px-8 lg:px-16 flex items-center justify-between gap-4 h-10 text-[10px] font-semibold tracking-[0.06em] text-slate-500">
@@ -122,12 +122,6 @@ export default function Header() {
               })}
             </div>
 
-            <div className="hidden lg:flex items-center">
-              <Link href="/contact" className="inline-flex items-center rounded-full px-5 py-2.5 text-[13px] font-medium tracking-[0.01em] text-white bg-[#0079ac] shadow-[0_10px_24px_-12px_rgba(0,121,172,.5)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#006a96]">
-                Get a quote
-              </Link>
-            </div>
-
             <button type="button" className="lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-lg text-[#001730] hover:bg-slate-50 transition-colors" aria-label={mobileOpen ? "Close menu" : "Open menu"} aria-expanded={mobileOpen} aria-controls="mobile-nav" onClick={() => setMobileOpen((v) => !v)}>
               <span className="relative h-5 w-5" aria-hidden>
                 <span className={`absolute left-0 top-[3px] h-px w-5 bg-current transition-all duration-300 ${mobileOpen ? "top-[9px] rotate-45" : ""}`} />
@@ -172,7 +166,6 @@ export default function Header() {
                 </div>
               </div>
               <div className="p-6 border-t border-slate-100 bg-slate-50/70 space-y-4">
-                <Link href="/contact" onClick={() => setMobileOpen(false)} className="inline-flex w-full items-center justify-center rounded-full px-5 py-3 text-[13px] font-medium tracking-[0.01em] text-white bg-[#0079ac] shadow-[0_10px_24px_-12px_rgba(0,121,172,.5)]">Get a quote</Link>
                 <a href={SITE.phoneHref} className="block text-[13px] text-slate-600">{SITE.phone}</a>
                 <a href={`mailto:${SITE.email}`} className="block text-[13px] text-slate-500 break-all">{SITE.email}</a>
               </div>

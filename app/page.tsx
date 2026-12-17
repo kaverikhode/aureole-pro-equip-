@@ -3,11 +3,11 @@ import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, ArrowUpRight, CheckCircle2 } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Reveal, { RevealItem, RevealStagger } from "@/components/Reveal";
 import { ABOUT_IMAGE, CAPABILITIES, CLIENTS, DIRECTOR_IMAGE, INDUSTRIES, PRODUCTS, SITE } from "@/lib/data";
 
-const WHY = ["Industry experience", "Engineering expertise", "Quality-focused manufacturing", "Customer-centric approach", "Customized engineering solutions"];
+const WHY = ["Application-led engineering", "Controlled manufacturing", "Quality-driven execution", "Application-specific configurations", "Long-term service support"];
 const HERO_CHAMBERS = [PRODUCTS[5], PRODUCTS[0], PRODUCTS[1], PRODUCTS[2]].filter(Boolean);
 
 export default function Home() {
@@ -25,78 +25,53 @@ export default function Home() {
 
   return (
     <>
-      {/* HERO */}
-      <section ref={heroRef} className="relative overflow-hidden bg-[linear-gradient(180deg,#f7fcff_0%,#ffffff_55%,#f3f9fd_100%)]">
-        <div className="absolute inset-0 pointer-events-none" aria-hidden>
-          <div className="absolute -top-24 -left-20 h-72 w-72 rounded-full bg-[#00b7f1]/10 blur-3xl hero-drift" />
-          <div className="absolute top-24 right-[10%] h-64 w-64 rounded-full bg-[#1d69b0]/10 blur-3xl hero-drift-slow" />
-          <div className="absolute inset-0 opacity-[0.35]" style={{ backgroundImage: "radial-gradient(rgba(0,121,172,0.16) 1px, transparent 1px)", backgroundSize: "26px 26px" }} />
+      <section ref={heroRef} className="relative overflow-hidden" style={{ background: "radial-gradient(circle at 8% 8%, rgba(0,121,172,0.12), transparent 30%), radial-gradient(circle at 92% 16%, rgba(0,121,172,0.09), transparent 30%), linear-gradient(180deg,#f7fbfe 0%,#ffffff 52%,#edf7fc 100%)" }}>
+        <div className="pointer-events-none absolute inset-0" aria-hidden>
+          <div className="absolute -left-28 top-8 h-80 w-80 rounded-full bg-[#0079ac]/10 blur-3xl hero-drift" />
+          <div className="absolute -right-20 bottom-0 h-80 w-80 rounded-full bg-[#005f87]/10 blur-3xl hero-drift-slow" />
+          <div className="absolute inset-0 opacity-[0.22]" style={{ backgroundImage: "radial-gradient(rgba(0,121,172,0.18) 1px, transparent 1px)", backgroundSize: "30px 30px" }} />
         </div>
         <div className="wrap relative">
-          <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center min-h-[min(74vh,680px)] py-10 lg:py-12">
-            {/* Left: copy */}
-            <div className="lg:col-span-6 xl:col-span-6 max-w-2xl">
-              <motion.p initial={reduce ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }} className="inline-flex items-center gap-3 text-[13px] font-medium tracking-[0.03em] text-[#0079ac] mb-6">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#00b7f1]" aria-hidden />
-                Pharma equipment
-              </motion.p>
-
-              <motion.h1 initial={reduce ? false : { opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.06, ease: [0.22, 1, 0.36, 1] }} className="font-sans font-medium tracking-tight text-[#001730] max-w-[760px]" style={{ fontSize: "clamp(2.3rem, 4.8vw, 3.9rem)", lineHeight: 1.1 }}>
-                Engineering the future of{" "}
-                <span className="text-[#0079ac]">pharma processing.</span>
+          <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center min-h-[min(76vh,700px)] pt-4 pb-12 lg:pt-6 lg:pb-16">
+            <div className="lg:col-span-6 max-w-2xl">
+              <motion.h1 initial={reduce ? false : { opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.04, ease: [0.22, 1, 0.36, 1] }} className="group font-sans font-bold tracking-tight text-[#001730] max-w-[820px] cursor-default" style={{ fontSize: "clamp(2.75rem, 5.5vw, 4.85rem)", lineHeight: 1.05 }}>
+                <span className="block transition-all duration-500 ease-out group-hover:-translate-y-0.5 group-hover:text-[#0079ac]">Engineering The Future Of</span>
+                <span className="mt-2 block bg-gradient-to-r from-[#0079ac] to-[#005f87] bg-clip-text text-transparent transition-all duration-500 ease-out group-hover:from-[#2b91bd] group-hover:to-[#0079ac]">Pharma Processing.</span>
               </motion.h1>
 
-              <motion.p initial={reduce ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.65, delay: 0.14, ease: [0.22, 1, 0.36, 1] }} className="mt-6 max-w-xl text-[15px] sm:text-base leading-relaxed text-slate-600">
-                Reliable autoclaves, sterilizers, and process systems built for demanding pharmaceutical and industrial environments.
-              </motion.p>
-
-              <motion.div initial={reduce ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.65, delay: 0.22, ease: [0.22, 1, 0.36, 1] }} className="mt-8 flex flex-wrap items-center gap-4">
-                <Link href="/products" className="inline-flex items-center rounded-lg px-7 py-3.5 text-[14px] font-medium text-white bg-[#0079ac] shadow-[0_10px_24px_-12px_rgba(0,121,172,.55)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#006a96]">
+              <motion.div initial={reduce ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.65, delay: 0.16, ease: [0.22, 1, 0.36, 1] }} className="mt-9 flex flex-wrap items-center gap-4">
+                <Link href="/products" className="inline-flex items-center rounded-lg px-7 py-3.5 text-[14px] font-medium text-white bg-[#0079ac] shadow-[0_10px_24px_-12px_rgba(0,121,172,.55)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#005f87]">
                   Explore products
                 </Link>
-                <Link href="/contact" className="inline-flex items-center rounded-lg px-7 py-3.5 text-[14px] font-medium text-[#001730] border border-slate-200 bg-white/80 backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#00b7f1]/50 hover:text-[#0079ac]">
+                <Link href="/contact" className="inline-flex items-center rounded-lg px-7 py-3.5 text-[14px] font-medium text-[#0079ac] border border-[#0079ac]/20 bg-white/75 backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#0079ac]/50 hover:bg-white">
                   Contact us
                 </Link>
               </motion.div>
-
-              <motion.div initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 0.35 }} className="mt-10 flex flex-wrap gap-6 text-[13px] text-slate-500">
-                <span className="inline-flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-[#00b7f1]" />Made in India</span>
-                <span className="inline-flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-[#00b7f1]" />Pharma &amp; industrial</span>
-                <span className="inline-flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-[#00b7f1]" />Custom-built systems</span>
-              </motion.div>
             </div>
 
-            {/* Right: animated chamber showcase */}
-            <motion.div initial={reduce ? false : { opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.16, ease: [0.22, 1, 0.36, 1] }} className="lg:col-span-6 xl:col-span-6 relative">
-              <div className="relative mx-auto max-w-[640px] lg:ml-auto lg:mr-0">
-                <div className="absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-[#00b7f1]/12 via-white/0 to-[#1d69b0]/10 blur-2xl" aria-hidden />
-                <div className="relative rounded-[1.75rem] border border-white/70 bg-[linear-gradient(180deg,rgba(255,255,255,0.92)_0%,rgba(232,246,252,0.95)_100%)] shadow-[0_24px_70px_-24px_rgba(0,23,48,.28)] overflow-hidden">
-                  <div className="absolute inset-0" aria-hidden>
-                    <div className="absolute top-6 right-6 h-28 w-28 rounded-full border border-[#00b7f1]/15 hero-spin-slow" />
-                    <div className="absolute top-10 right-10 h-20 w-20 rounded-full border border-[#1d69b0]/10" />
-                    <div className="absolute -bottom-10 -left-10 h-40 w-40 rounded-full bg-[#00b7f1]/10 blur-2xl hero-drift" />
-                    <div className="absolute inset-0 opacity-[0.35]" style={{ backgroundImage: "linear-gradient(rgba(0,121,172,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(0,121,172,0.06) 1px, transparent 1px)", backgroundSize: "28px 28px" }} />
+            <motion.div initial={reduce ? false : { opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.16, ease: [0.22, 1, 0.36, 1] }} className="lg:col-span-6 relative">
+              <div className="relative mx-auto max-w-[660px] lg:ml-auto lg:mr-0">
+                <div className="absolute left-1/2 top-[9%] h-[72%] w-[78%] -translate-x-1/2 rounded-t-full bg-[linear-gradient(180deg,#2b91bd_0%,#0079ac_58%,#005f87_100%)] shadow-[0_28px_70px_-24px_rgba(0,121,172,.65)]" aria-hidden />
+                <div className="absolute left-1/2 top-[15%] h-[60%] w-[62%] -translate-x-1/2 rounded-t-full border-t border-l border-r border-white/45" aria-hidden />
+                <div className="relative aspect-[5/4] lg:aspect-[4/4.1] max-h-[540px]">
+                  <div className={reduce ? "absolute inset-[7%]" : "absolute inset-[7%] hero-float"}>
+                    <AnimatePresence mode="wait">
+                      <motion.div key={heroChamber.slug} initial={reduce ? false : { opacity: 0, scale: 0.97, y: 14 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={reduce ? { opacity: 1 } : { opacity: 0, scale: 1.01, y: -10 }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }} className="absolute inset-0">
+                        <Image src={heroChamber.image} alt={heroChamber.name} fill priority={heroIdx === 0} className="object-contain object-center drop-shadow-[0_18px_28px_rgba(0,47,74,0.22)]" sizes="(max-width: 1024px) 100vw, 50vw" />
+                      </motion.div>
+                    </AnimatePresence>
                   </div>
-                  <div className="relative aspect-[5/4] lg:aspect-[4/4.2] max-h-[520px]">
-                    <div className={reduce ? "absolute inset-[7%]" : "absolute inset-[7%] hero-float"}>
-                      <AnimatePresence mode="wait">
-                        <motion.div key={heroChamber.slug} initial={reduce ? false : { opacity: 0, scale: 0.97, y: 14 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={reduce ? { opacity: 1 } : { opacity: 0, scale: 1.01, y: -10 }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }} className="absolute inset-0">
-                          <Image src={heroChamber.image} alt={heroChamber.name} fill priority={heroIdx === 0} className="object-contain object-center drop-shadow-[0_22px_30px_rgba(0,23,48,0.18)]" sizes="(max-width: 1024px) 100vw, 50vw" />
-                        </motion.div>
-                      </AnimatePresence>
-                    </div>
-                    <div className="pointer-events-none absolute bottom-[6%] left-1/2 h-6 w-[55%] -translate-x-1/2 rounded-[100%] bg-[#001730]/10 blur-md" aria-hidden />
+                  <div className="pointer-events-none absolute bottom-[6%] left-1/2 h-6 w-[55%] -translate-x-1/2 rounded-[100%] bg-[#003f5f]/10 blur-md" aria-hidden />
+                </div>
+                <div className="relative mt-2 flex items-center justify-between gap-4 px-2">
+                  <div>
+                    <p className="text-[11px] font-medium tracking-[0.04em] text-[#0079ac]">Featured equipment</p>
+                    <p className="mt-1 text-[13px] font-medium text-[#001730]">{heroChamber.name}</p>
                   </div>
-                  <div className="relative flex items-center justify-between gap-4 border-t border-slate-200/70 bg-white/70 backdrop-blur-sm px-5 py-4">
-                    <div>
-                      <p className="text-[11px] font-medium tracking-[0.04em] text-[#0079ac]">Featured equipment</p>
-                      <p className="mt-1 text-[13px] font-medium text-[#001730]">{heroChamber.name}</p>
-                    </div>
-                    <div className="flex items-center gap-1.5">
-                      {HERO_CHAMBERS.map((c, i) => (
-                        <button key={c.slug} type="button" aria-label={c.name} onClick={() => setHeroIdx(i)} className={`h-1.5 rounded-full transition-all duration-300 ${i === heroIdx ? "w-6 bg-[#0079ac]" : "w-1.5 bg-slate-300 hover:bg-slate-400"}`} />
-                      ))}
-                    </div>
+                  <div className="flex items-center gap-1.5">
+                    {HERO_CHAMBERS.map((c, i) => (
+                      <button key={c.slug} type="button" aria-label={c.name} onClick={() => setHeroIdx(i)} className={`h-1.5 rounded-full transition-all duration-300 ${i === heroIdx ? "w-6 bg-[#0079ac]" : "w-1.5 bg-[#0079ac]/25 hover:bg-[#0079ac]/50"}`} />
+                    ))}
                   </div>
                 </div>
               </div>
@@ -202,30 +177,33 @@ export default function Home() {
                 Practical engineering.
                 <span className="block text-slate-400">Built for site.</span>
               </h2>
-              <div className="mt-7 g-left pl-6">
-                <p className="text-[15px] font-medium leading-relaxed text-slate-500 max-w-lg">
-                  Aureole Process Equipment manufactures autoclaves, sterilizers and process systems for pharmaceutical, biotech, healthcare and industrial use. We combine experienced engineering with hands-on manufacturing to deliver equipment that fits real operating conditions.
-                </p>
-              </div>
+              <p className="mt-7 text-justify text-[15px] font-medium leading-relaxed text-slate-500 max-w-lg">
+                Aureole Process Equipment designs and manufactures autoclaves, sterilizers, and process systems for pharmaceutical, biotechnology, healthcare, and industrial applications. Our engineering-led approach, disciplined manufacturing, and strict quality checks ensure dependable performance in demanding operating environments.
+              </p>
               <div className="mt-8 space-y-3">
                 {WHY.map((w) => (
                   <div key={w} className="flex items-start gap-3 text-[14px] font-medium text-slate-600">
-                    <CheckCircle2 className="h-4 w-4 mt-0.5 shrink-0 text-aureole-blue" aria-hidden />
+                    <span className="mt-[7px] h-2 w-2 rotate-45 bg-[#00b7f1] shadow-[0_0_0_4px_rgba(0,183,241,0.10)]" aria-hidden />
                     <span>{w}</span>
                   </div>
                 ))}
               </div>
-              <Link href="/about" className="btn-g mt-9">More About Company <ArrowRight className="h-4 w-4" aria-hidden /></Link>
+              <Link href="/about" className="btn-g mt-9 rounded-lg">More About Company</Link>
             </Reveal>
 
             <Reveal delay={0.08} className="xl:col-span-7">
-              <div className="frame-slant">
-                <div className="frame-media img-frame aspect-[16/10] border border-slate-100">
-                  <Image src={ABOUT_IMAGE} alt="Aureole manufacturing facility and process equipment" fill className="object-cover" sizes="(max-width: 1280px) 100vw, 58vw" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-aureole-slate/50 via-transparent to-transparent" />
+              <div className="relative">
+                <div className="absolute -right-4 -top-4 h-24 w-24 rounded-full border border-[#00b7f1]/20" aria-hidden />
+                <div className="absolute -left-5 bottom-10 h-28 w-40 rounded-[2rem] bg-gradient-to-br from-[#00b7f1]/12 to-[#1d69b0]/6 blur-xl" aria-hidden />
+                <div className="frame-slant">
+                  <div className="frame-media img-frame aspect-[16/10] overflow-hidden rounded-xl border border-white/80 bg-[#eef7fd] shadow-[0_18px_45px_-24px_rgba(0,23,48,.25)]">
+                    <Image src={ABOUT_IMAGE} alt="Aureole manufacturing facility and process equipment" fill className="object-cover" sizes="(max-width: 1280px) 100vw, 58vw" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#001730]/60 via-[#0079ac]/5 to-transparent" />
+                    <div className="absolute inset-x-0 bottom-0 h-px bg-white/40" />
+                  </div>
                 </div>
               </div>
-              <div className="mt-6 grid grid-cols-2 gap-px bg-slate-100 border border-slate-100">
+              <div className="mt-6 grid grid-cols-2 gap-px border border-slate-100 bg-slate-100">
                 <div className="bg-white px-6 py-5">
                   <p className="font-sans text-3xl font-semibold tracking-tight text-aureole-slate">27<span className="gt">+</span></p>
                   <p className="mt-1 text-[10px] font-black uppercase tracking-[0.18em] text-slate-400">Years of experience</p>
@@ -249,17 +227,18 @@ export default function Home() {
             </div>
             <p className="text-[15px] font-medium leading-relaxed text-slate-500 max-w-md">Equipment built for the operating realities of clean, regulated and heavy-duty environments.</p>
           </Reveal>
-          <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+          <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-12">
             {INDUSTRIES.map((ind, i) => (
-              <Reveal key={ind.name} delay={i * 0.03}>
+              <Reveal key={ind.name} delay={i * 0.03} className={i === 0 ? "xl:col-span-7" : i === 1 ? "xl:col-span-5" : "xl:col-span-3"}>
                 <article className="group card g-top overflow-hidden bg-white h-full">
-                  <div className="relative aspect-[4/3] overflow-hidden">
-                    <Image src={ind.image} alt={ind.name} fill className="object-cover transition duration-700 group-hover:scale-[1.03]" sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw" />
+                  <div className={`relative overflow-hidden ${i < 2 ? "aspect-[16/10]" : "aspect-[4/3]"}`}>
+                    <Image src={ind.image} alt={ind.name} fill className="object-cover transition duration-700 group-hover:scale-[1.03]" sizes={i < 2 ? "(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 55vw" : "(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 25vw"} />
                     <div className="absolute inset-0 bg-gradient-to-t from-aureole-slate/70 via-aureole-slate/10 to-transparent" />
                     <span className="absolute left-4 top-4 bg-white/95 px-3 py-1.5 text-[9px] font-black uppercase tracking-[0.18em] text-aureole-slate">0{i + 1}</span>
+                    {i < 2 && <span className="absolute bottom-4 right-4 bg-[#0079ac] px-3 py-1.5 text-[10px] font-medium text-white">Key sector</span>}
                   </div>
-                  <div className="p-6">
-                    <h3 className="font-sans text-xl font-semibold tracking-tight text-aureole-slate">{ind.name}</h3>
+                  <div className={`${i < 2 ? "p-7" : "p-6"}`}>
+                    <h3 className={`font-sans font-semibold tracking-tight text-aureole-slate ${i < 2 ? "text-2xl" : "text-xl"}`}>{ind.name}</h3>
                     <p className="mt-2 text-[14px] leading-relaxed text-slate-500">{ind.text}</p>
                   </div>
                 </article>
