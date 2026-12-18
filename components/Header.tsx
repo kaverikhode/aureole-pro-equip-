@@ -52,7 +52,7 @@ export default function Header() {
     <>
       {/* Sticky/fixed navbar: always visible. Default bar at top, animated pill on scroll. */}
       <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${scrolled ? "px-3 sm:px-5 lg:px-8 pt-3" : "px-0 pt-0"}`}>
-        <div className={`mx-auto border backdrop-blur-xl transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${scrolled ? "max-w-[1380px] rounded-2xl bg-white/75 border-white/70 shadow-[0_14px_40px_-18px_rgba(0,23,48,.22)]" : "max-w-full rounded-none bg-white/80 border-transparent border-b-slate-100/70 shadow-none"}`}>
+        <div className={`mx-auto border backdrop-blur-xl transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${scrolled ? "max-w-[1380px] rounded-2xl bg-white/75 border-white/70 shadow-[0_16px_46px_-18px_rgba(0,23,48,.28)]" : "max-w-full rounded-none bg-white/80 border-transparent border-b-slate-100/70 shadow-[0_8px_24px_-16px_rgba(0,23,48,.18)]"}`}>
           {/* Top contact strip: visible at top, hidden on scroll */}
           <div className={`overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] border-b border-slate-100/80 ${scrolled ? "max-h-0 opacity-0 border-transparent" : "max-h-10 opacity-100"}`}>
             <div className="mx-auto max-w-[1600px] px-6 sm:px-8 lg:px-16 flex items-center justify-between gap-4 h-10 text-[10px] font-semibold tracking-[0.06em] text-slate-500">

@@ -35,7 +35,7 @@ export default function Home() {
           <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center min-h-[min(76vh,700px)] pt-4 pb-12 lg:pt-6 lg:pb-16">
             <div className="lg:col-span-6 max-w-2xl">
               <motion.h1 initial={reduce ? false : { opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.04, ease: [0.22, 1, 0.36, 1] }} className="group font-sans font-bold tracking-tight text-[#001730] max-w-[820px] cursor-default" style={{ fontSize: "clamp(2.75rem, 5.5vw, 4.85rem)", lineHeight: 1.05 }}>
-                <span className="block transition-all duration-500 ease-out group-hover:-translate-y-0.5 group-hover:text-[#0079ac]">Engineering The Future Of</span>
+                <span className="block transition-all duration-500 ease-out group-hover:-translate-y-0.5 group-hover:text-[#0079ac]">Precision-built equipment for</span>
                 <span className="mt-2 block bg-gradient-to-r from-[#0079ac] to-[#005f87] bg-clip-text text-transparent transition-all duration-500 ease-out group-hover:from-[#2b91bd] group-hover:to-[#0079ac]">Pharma Processing.</span>
               </motion.h1>
 
@@ -51,12 +51,12 @@ export default function Home() {
 
             <motion.div initial={reduce ? false : { opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.16, ease: [0.22, 1, 0.36, 1] }} className="lg:col-span-6 relative">
               <div className="relative mx-auto max-w-[660px] lg:ml-auto lg:mr-0">
-                <div className="absolute left-1/2 top-[9%] h-[72%] w-[78%] -translate-x-1/2 rounded-t-full bg-[linear-gradient(180deg,#2b91bd_0%,#0079ac_58%,#005f87_100%)] shadow-[0_28px_70px_-24px_rgba(0,121,172,.65)]" aria-hidden />
-                <div className="absolute left-1/2 top-[15%] h-[60%] w-[62%] -translate-x-1/2 rounded-t-full border-t border-l border-r border-white/45" aria-hidden />
+                <div className="absolute left-1/2 top-[9%] h-[72%] w-[78%] -translate-x-1/2 rounded-t-full bg-[linear-gradient(180deg,#0b3a63_0%,#012845_58%,#001a30_100%)] shadow-[0_30px_80px_-24px_rgba(0,24,48,.7)]" aria-hidden />
+                <div className="absolute left-1/2 top-[15%] h-[60%] w-[62%] -translate-x-1/2 rounded-t-full border-t border-l border-r border-white/25" aria-hidden />
                 <div className="relative aspect-[5/4] lg:aspect-[4/4.1] max-h-[540px]">
                   <div className={reduce ? "absolute inset-[7%]" : "absolute inset-[7%] hero-float"}>
                     <AnimatePresence mode="wait">
-                      <motion.div key={heroChamber.slug} initial={reduce ? false : { opacity: 0, scale: 0.97, y: 14 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={reduce ? { opacity: 1 } : { opacity: 0, scale: 1.01, y: -10 }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }} className="absolute inset-0">
+                      <motion.div key={heroChamber.slug} initial={reduce ? false : { opacity: 0, scale: 0.92, y: 22, filter: "blur(12px)" }} animate={{ opacity: 1, scale: 1, y: 0, filter: "blur(0px)" }} exit={reduce ? { opacity: 1 } : { opacity: 0, scale: 1.06, y: -16, filter: "blur(10px)" }} transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }} className="absolute inset-0">
                         <Image src={heroChamber.image} alt={heroChamber.name} fill priority={heroIdx === 0} className="object-contain object-center drop-shadow-[0_18px_28px_rgba(0,47,74,0.22)]" sizes="(max-width: 1024px) 100vw, 50vw" />
                       </motion.div>
                     </AnimatePresence>
