@@ -22,7 +22,7 @@ export default function Gallery() {
             <figure key={i} className="group card g-top overflow-hidden bg-white">
               <div className="img-frame aspect-[4/3] bg-aureole-surface">
                 <Image src={im.src} alt={im.alt} fill className="object-contain p-5 transition duration-500 group-hover:scale-[1.02]" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" />
-                <span className="absolute left-4 top-4 bg-white/95 border border-slate-100 px-3 py-1.5 text-[9px] font-black uppercase tracking-[0.16em] text-aureole-blue">{im.type}</span>
+                <span className="absolute left-4 top-4 rounded-full bg-white/95 border border-slate-100 px-3 py-1.5 text-[13px] font-medium text-aureole-blue">{im.type}</span>
               </div>
               <figcaption className="px-5 py-4 text-[13px] font-semibold text-aureole-slate border-t border-slate-100">{im.alt}</figcaption>
             </figure>

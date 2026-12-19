@@ -1,12 +1,12 @@
 ﻿import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Poppins } from "next/font/google";
+import { Poppins, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { SITE } from "@/lib/data";
 
 const poppins = Poppins({ subsets: ["latin"], weight: ["300", "400", "500", "600", "700"], variable: "--font-poppins", display: "swap" });
-const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-display", display: "swap" });
+const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], weight: ["500", "600"], variable: "--font-display", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -16,8 +16,8 @@ export const metadata: Metadata = {
 };
 
 const org = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
+"@context": "https://schema.org",
+"@type": "Organization",
   name: SITE.name,
   url: SITE.url,
   email: SITE.email,
@@ -34,6 +34,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main>{children}</main>
         <Footer />
+        {/* Room for the floating bottom navbar */}
+        <div aria-hidden className="h-24 bg-[#eaf4fb]" />
       </body>
     </html>
   );

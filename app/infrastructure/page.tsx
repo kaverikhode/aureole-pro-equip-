@@ -33,7 +33,7 @@ export default function Infrastructure() {
                   <div className="g-ico shrink-0"><it.icon className="h-5 w-5" aria-hidden /></div>
                   <div>
                     <div className="flex items-baseline gap-3">
-                      <span className="text-[10px] font-black font-heading tracking-[0.16em] text-aureole-blue">0{i + 1}</span>
+                      <span className="text-[13px] font-medium text-aureole-blue">0{i + 1}</span>
                       <h3 className="font-sans text-xl font-semibold tracking-tight text-aureole-slate">{it.title}</h3>
                     </div>
                     <p className="mt-2 text-[14px] leading-relaxed text-slate-500">{it.text}</p>
@@ -44,13 +44,13 @@ export default function Infrastructure() {
           </Reveal>
           <Reveal delay={0.1} className="lg:col-span-6">
             <div className="frame-slant">
-              <div className="frame-media img-frame aspect-[4/5] border border-slate-100">
+              <div className="frame-media img-frame rounded-2xl aspect-[4/5] border border-slate-100">
                 <Image src={ABOUT_IMAGE} alt="Aureole manufacturing infrastructure" fill className="object-cover" sizes="(max-width: 1024px) 100vw, 50vw" />
               </div>
             </div>
-            <div className="grid grid-cols-2 gap-px bg-slate-100 border border-t-0 border-slate-100">
-              <div className="bg-white px-5 py-5"><p className="text-[9px] font-black uppercase tracking-[0.18em] text-slate-400">Location</p><p className="mt-1 text-[14px] font-bold text-aureole-slate">Malegaon MIDC, Nashik</p></div>
-              <div className="bg-white px-5 py-5"><p className="text-[9px] font-black uppercase tracking-[0.18em] text-slate-400">Focus</p><p className="mt-1 text-[14px] font-bold text-aureole-slate">Pharma & industrial equipment</p></div>
+            <div className="grid grid-cols-2 gap-3 mt-3">
+              <div className="rounded-2xl border border-slate-100 bg-[#F8FBFE] px-5 py-5"><p className="text-[13px] font-medium text-slate-400">Location</p><p className="mt-1 text-[14px] font-bold text-aureole-slate">Malegaon MIDC, Nashik</p></div>
+              <div className="rounded-2xl border border-slate-100 bg-[#F8FBFE] px-5 py-5"><p className="text-[13px] font-medium text-slate-400">Focus</p><p className="mt-1 text-[14px] font-bold text-aureole-slate">Pharma & industrial equipment</p></div>
             </div>
           </Reveal>
         </div>

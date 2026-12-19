@@ -26,13 +26,13 @@ export default function Quality() {
             <h2 className="font-sans text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight leading-[1.1] text-aureole-slate">Built with care. <span className="gt">Tested for trust.</span></h2>
             <p className="mt-5 text-[15px] font-medium leading-relaxed text-slate-500 max-w-2xl">At Aureole Process Equipment, we focus on delivering equipment that performs reliably in demanding pharmaceutical and industrial environments.</p>
           </Reveal>
-          <div className="grid gap-px bg-slate-100 border border-slate-100 sm:grid-cols-2">
+          <div className="grid gap-3 mt-3 sm:grid-cols-2">
             {POINTS.map((p, i) => (
               <Reveal key={p.title} delay={i * 0.03}>
-                <div className="bg-white p-8 h-full g-top">
+                <div className="h-full rounded-2xl border border-slate-100 bg-[#F8FBFE] p-8">
                   <div className="flex items-center justify-between gap-4 mb-6">
                     <div className="g-ico"><p.icon className="h-5 w-5" aria-hidden /></div>
-                    <span className="text-[10px] font-black font-heading tracking-[0.2em] text-aureole-blue">0{i + 1}</span>
+                    <span className="text-[13px] font-medium text-aureole-blue">0{i + 1}</span>
                   </div>
                   <h3 className="font-sans text-2xl font-semibold tracking-tight text-aureole-slate">{p.title}</h3>
                   <p className="mt-3 text-[14px] leading-relaxed text-slate-500">{p.text}</p>

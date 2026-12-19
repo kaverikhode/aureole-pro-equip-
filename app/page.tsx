@@ -1,54 +1,22 @@
 "use client";
 import Link from "next/link";
 import Image from "next/image";
-import { useRef } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+
 
 import Reveal, { RevealItem, RevealStagger } from "@/components/Reveal";
+import HeroFrame from "@/components/HeroFrame";
 import { ABOUT_IMAGE, CAPABILITIES, CLIENTS, DIRECTOR_IMAGE, INDUSTRIES, PRODUCTS, SITE } from "@/lib/data";
 
 const WHY = ["Application-led engineering", "Controlled manufacturing", "Quality-driven execution", "Application-specific configurations", "Long-term service support"];
-// Hero images: left, centre (larger), right. Change the slugs to show other products.
-const HERO_PRODUCTS = ["vertical-autoclave", "sterilizer", "horizontal-autoclave"].map((slug) => PRODUCTS.find((p) => p.slug === slug)!).filter(Boolean);
 
 export default function Home() {
   const featured = PRODUCTS[0];
   const rest = PRODUCTS.slice(1);
-  const heroRef = useRef<HTMLElement>(null);
-  const reduce = useReducedMotion();
+
 
   return (
     <>
-      <section ref={heroRef} className="relative overflow-hidden bg-white">
-        <div className="wrap relative">
-          <div className="mx-auto max-w-[900px] pt-16 text-center sm:pt-20 lg:pt-24">
-            <motion.h1 initial={reduce ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }} className="font-display font-semibold tracking-[-0.04em] text-[#001529]" style={{ fontSize: "clamp(2.8rem, 7vw, 5.75rem)", lineHeight: 1 }}>
-              Sterility, <span className="text-[#0079ac]">engineered.</span>
-            </motion.h1>
-          </div>
-
-          <div className="mx-auto mt-12 max-w-[1160px] lg:mt-14">
-            <div className="grid grid-cols-2 items-end gap-3 rounded-t-[28px] bg-[#EEF6FC] px-4 pt-8 sm:gap-5 sm:px-8 sm:pt-10 lg:grid-cols-[1fr_1.35fr_1fr] lg:px-10 lg:pt-12">
-              {HERO_PRODUCTS.map((p, i) => (
-                <motion.div
-                  key={p.slug}
-                  initial={reduce ? false : { opacity: 0, y: 24 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.8, delay: 0.15 + i * 0.1, ease: [0.22, 1, 0.36, 1] }}
-                  className={i === 1 ? "col-span-2 row-start-1 lg:col-span-1 lg:row-start-auto" : ""}
-                >
-                  <Link href={`/products/${p.slug}`} className="group block">
-                    <div className={`relative overflow-hidden rounded-2xl bg-white ${i === 1 ? "aspect-[4/3]" : "aspect-square"}`}>
-                      <Image src={p.image} alt={p.name} fill priority className="object-contain p-[8%] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]" sizes="(max-width: 1024px) 50vw, 440px" />
-                    </div>
-                    <p className="py-4 text-center font-display text-[14px] font-medium text-[#001529] transition-colors group-hover:text-[#0079ac] sm:text-[15px]">{p.name}</p>
-                  </Link>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
+      <HeroFrame />
 
       <section className="bg-white">
         <div className="wrap py-16 lg:py-20">
@@ -59,12 +27,12 @@ export default function Home() {
             </div>
             <p className="max-w-md text-[15px] font-medium leading-relaxed text-slate-500">Practical engineering backed by manufacturing, quality control and testing.</p>
           </Reveal>
-          <RevealStagger className="grid gap-px bg-slate-100 border border-slate-100 sm:grid-cols-2 xl:grid-cols-4">
+          <RevealStagger className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             {CAPABILITIES.map((c, i) => (
               <RevealItem key={c.title}>
-                <Link href={c.href} className="group block h-full bg-white p-7 hover:bg-aureole-soft transition-all duration-300">
+                <Link href={c.href} className="group block h-full rounded-2xl border border-slate-100 bg-[#F8FBFE] p-7 transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-[0_24px_50px_-28px_rgba(0,21,41,0.28)]">
                   <div className="flex items-center justify-between gap-4 mb-8">
-                    <span className="text-[10px] font-black font-heading tracking-[0.2em] text-aureole-blue">0{i + 1}</span>
+                    <span className="text-[13px] font-medium text-aureole-blue">0{i + 1}</span>
                   </div>
                   <h3 className="font-sans text-xl font-semibold tracking-tight text-aureole-slate group-hover:text-aureole-blue transition-colors duration-300">{c.title}</h3>
                   <p className="mt-3 text-[14px] leading-relaxed text-slate-500">{c.text}</p>
@@ -75,7 +43,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="bg-aureole-soft border-y border-slate-100">
+      <section className="bg-[#F8FBFE]">
         <div className="wrap py-16 lg:py-20">
           <Reveal className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between mb-10">
             <div className="max-w-3xl">
@@ -90,21 +58,21 @@ export default function Home() {
             <Reveal className="xl:col-span-7">
               <article className="card g-top h-full grid md:grid-cols-2 bg-white">
                 <Link href={`/products/${featured.slug}`} className="img-frame min-h-[320px] border-b md:border-b-0 md:border-r border-slate-100 block bg-aureole-surface">
-                  <Image src={featured.image} alt={featured.name} fill className="object-contain p-8" sizes="(max-width: 768px) 100vw, 35vw" />
-                  <span className="absolute left-4 top-4 z-10 bg-white border border-slate-100 px-3 py-1.5 text-[9px] font-black uppercase tracking-[0.2em] text-aureole-blue">{featured.category}</span>
+                  <Image src={featured.image} alt={featured.name} fill className="object-cover" sizes="(max-width: 768px) 100vw, 35vw" />
+                  <span className="absolute left-4 top-4 z-10 rounded-full bg-white border border-slate-100 px-3 py-1.5 text-[13px] font-medium text-aureole-blue">{featured.category}</span>
                 </Link>
                 <div className="p-8 flex flex-col">
-                  <p className="text-[10px] font-black font-heading uppercase tracking-[0.25em] text-aureole-blue">Featured Equipment</p>
+                  <p className="text-[13px] font-medium text-aureole-blue">Featured Equipment</p>
                   <h3 className="mt-4 font-sans text-2xl sm:text-3xl font-semibold tracking-tight text-aureole-slate leading-tight">{featured.name}</h3>
                   <p className="mt-4 text-[14px] leading-relaxed text-slate-500 flex-1">{featured.summary}</p>
                   <ul className="mt-6 space-y-2.5">
                     {featured.applications.map((a) => (
-                      <li key={a} className="flex items-center gap-3 text-[13px] font-medium text-slate-600"><span className="h-1.5 w-1.5 bg-aureole-accent" aria-hidden />{a}</li>
+                      <li key={a} className="flex items-center gap-3 text-[13px] font-medium text-slate-600"><span className="h-1.5 w-1.5 rounded-full bg-[#0079ac]" aria-hidden />{a}</li>
                     ))}
                   </ul>
                   <div className="mt-8 flex flex-wrap gap-5 items-center">
-                    <Link href={`/products/${featured.slug}`} className="inline-flex items-center gap-2 text-[10px] font-black font-heading uppercase tracking-[0.18em] text-aureole-slate hover:text-aureole-cyan transition-colors">View Details</Link>
-                    <Link href={`/contact?product=${featured.slug}`} className="text-[10px] font-black font-heading uppercase tracking-[0.18em] text-slate-400 hover:text-aureole-slate transition-colors">Enquire</Link>
+                    <Link href={`/products/${featured.slug}`} className="inline-flex items-center gap-2 text-[13px] font-medium text-aureole-slate hover:text-[#0079ac] transition-colors">View Details</Link>
+                    <Link href={`/contact?product=${featured.slug}`} className="text-[13px] font-medium text-slate-400 hover:text-aureole-slate transition-colors">Enquire</Link>
                   </div>
                 </div>
               </article>
@@ -113,22 +81,22 @@ export default function Home() {
             <Reveal delay={0.06} className="xl:col-span-5">
               <div className="card g-top bg-white h-full">
                 <div className="px-6 py-5 border-b border-slate-100 flex items-center justify-between">
-                  <p className="text-[10px] font-black font-heading uppercase tracking-[0.2em] text-slate-400">More Equipment</p>
+                  <p className="text-[13px] font-medium text-slate-400">More Equipment</p>
                   <span className="text-[10px] font-bold text-aureole-blue">{PRODUCTS.length} products</span>
                 </div>
                 <div className="divide-y divide-slate-100">
                   {rest.map((p, i) => (
                     <Link key={p.slug} href={`/products/${p.slug}`} className="group flex items-center gap-4 px-6 py-4 hover:bg-aureole-soft transition-colors">
-                      <span className="text-[10px] font-black tabular-nums tracking-[0.12em] text-slate-300 w-5">0{i + 2}</span>
+                      <span className="text-[13px] font-medium tabular-nums text-slate-300 w-5">0{i + 2}</span>
                       <div className="min-w-0 flex-1">
-                        <p className="font-sans text-[15px] font-medium tracking-tight text-aureole-slate group-hover:text-aureole-cyan transition-colors truncate">{p.name}</p>
-                        <p className="mt-0.5 text-[10px] font-black uppercase tracking-[0.14em] text-slate-400">{p.category}</p>
+                        <p className="font-sans text-[15px] font-medium tracking-tight text-aureole-slate group-hover:text-[#0079ac] transition-colors truncate">{p.name}</p>
+                        <p className="mt-0.5 text-[13px] font-medium text-slate-400">{p.category}</p>
                       </div>
                     </Link>
                   ))}
                 </div>
                 <div className="px-6 py-5 border-t border-slate-100">
-                  <Link href="/products" className="inline-flex items-center gap-2 text-[10px] font-black font-heading uppercase tracking-[0.18em] text-aureole-slate hover:text-aureole-cyan transition-colors">Browse full catalog</Link>
+                  <Link href="/products" className="inline-flex items-center gap-2 text-[13px] font-medium text-aureole-slate hover:text-[#0079ac] transition-colors">Browse full catalog</Link>
                 </div>
               </div>
             </Reveal>
@@ -145,13 +113,13 @@ export default function Home() {
                 Practical engineering.
                 <span className="block text-slate-400">Built for site.</span>
               </h2>
-              <p className="mt-7 text-justify text-[15px] font-medium leading-relaxed text-slate-500 max-w-lg">
+              <p className="mt-7 text-[15px] font-medium leading-relaxed text-slate-500 max-w-lg">
                 Aureole Process Equipment designs and manufactures autoclaves, sterilizers, and process systems for pharmaceutical, biotechnology, healthcare, and industrial applications. Our engineering-led approach, disciplined manufacturing, and strict quality checks ensure dependable performance in demanding operating environments.
               </p>
               <div className="mt-8 space-y-3">
                 {WHY.map((w) => (
                   <div key={w} className="flex items-start gap-3 text-[14px] font-medium text-slate-600">
-                    <span className="mt-[7px] h-2 w-2 rotate-45 bg-[#00b7f1] shadow-[0_0_0_4px_rgba(0,183,241,0.10)]" aria-hidden />
+                    <span className="mt-[8px] h-1.5 w-1.5 rounded-full bg-[#0079ac]" aria-hidden />
                     <span>{w}</span>
                   </div>
                 ))}
@@ -161,24 +129,22 @@ export default function Home() {
 
             <Reveal delay={0.08} className="xl:col-span-7">
               <div className="relative">
-                <div className="absolute -right-4 -top-4 h-24 w-24 rounded-full border border-[#00b7f1]/20" aria-hidden />
-                <div className="absolute -left-5 bottom-10 h-28 w-40 rounded-[2rem] bg-gradient-to-br from-[#00b7f1]/12 to-[#1d69b0]/6 blur-xl" aria-hidden />
-                <div className="frame-slant">
-                  <div className="frame-media img-frame aspect-[16/10] overflow-hidden rounded-xl border border-white/80 bg-[#eef7fd] shadow-[0_18px_45px_-24px_rgba(0,23,48,.25)]">
+                                                <div className="frame-slant">
+                  <div className="frame-media img-frame rounded-2xl aspect-[16/10] overflow-hidden rounded-xl border border-white/80 bg-[#eef7fd] shadow-[0_18px_45px_-24px_rgba(0,23,48,.25)]">
                     <Image src={ABOUT_IMAGE} alt="Aureole manufacturing facility and process equipment" fill className="object-cover" sizes="(max-width: 1280px) 100vw, 58vw" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#001730]/60 via-[#0079ac]/5 to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#001730]/25 to-transparent" />
                     <div className="absolute inset-x-0 bottom-0 h-px bg-white/40" />
                   </div>
                 </div>
               </div>
-              <div className="mt-6 grid grid-cols-2 gap-px border border-slate-100 bg-slate-100">
-                <div className="bg-white px-6 py-5">
+              <div className="mt-4 grid grid-cols-2 gap-4">
+                <div className="rounded-2xl border border-slate-100 bg-[#F8FBFE] px-6 py-5">
                   <p className="font-sans text-3xl font-semibold tracking-tight text-aureole-slate">27<span className="gt">+</span></p>
-                  <p className="mt-1 text-[10px] font-black uppercase tracking-[0.18em] text-slate-400">Years of experience</p>
+                  <p className="mt-1 text-[13px] font-medium text-slate-400">Years of experience</p>
                 </div>
-                <div className="bg-white px-6 py-5">
+                <div className="rounded-2xl border border-slate-100 bg-[#F8FBFE] px-6 py-5">
                   <p className="font-sans text-3xl font-semibold tracking-tight text-aureole-slate">B2B<span className="gt">.</span></p>
-                  <p className="mt-1 text-[10px] font-black uppercase tracking-[0.18em] text-slate-400">Pharma & industrial focus</p>
+                  <p className="mt-1 text-[13px] font-medium text-slate-400">Pharma & industrial focus</p>
                 </div>
               </div>
             </Reveal>
@@ -186,7 +152,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="bg-aureole-soft border-y border-slate-100">
+      <section className="bg-[#F8FBFE]">
         <div className="wrap py-16 lg:py-20">
           <Reveal className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between mb-10">
             <div className="max-w-3xl">
@@ -201,9 +167,9 @@ export default function Home() {
                 <article className="group card g-top overflow-hidden bg-white h-full">
                   <div className={`relative overflow-hidden ${i < 2 ? "aspect-[16/10]" : "aspect-[4/3]"}`}>
                     <Image src={ind.image} alt={ind.name} fill className="object-cover transition duration-700 group-hover:scale-[1.03]" sizes={i < 2 ? "(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 55vw" : "(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 25vw"} />
-                    <div className="absolute inset-0 bg-gradient-to-t from-aureole-slate/70 via-aureole-slate/10 to-transparent" />
-                    <span className="absolute left-4 top-4 bg-white/95 px-3 py-1.5 text-[9px] font-black uppercase tracking-[0.18em] text-aureole-slate">0{i + 1}</span>
-                    {i < 2 && <span className="absolute bottom-4 right-4 bg-[#0079ac] px-3 py-1.5 text-[10px] font-medium text-white">Key sector</span>}
+                    <div className="absolute inset-0 bg-gradient-to-t from-aureole-slate/40 to-transparent" />
+                    <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1.5 text-[13px] font-medium text-aureole-slate">0{i + 1}</span>
+                    {i < 2 && <span className="absolute bottom-4 right-4 rounded-full bg-[#0079ac] px-3 py-1.5 text-[10px] font-medium text-white">Key sector</span>}
                   </div>
                   <div className={`${i < 2 ? "p-7" : "p-6"}`}>
                     <h3 className={`font-sans font-semibold tracking-tight text-aureole-slate ${i < 2 ? "text-2xl" : "text-xl"}`}>{ind.name}</h3>
@@ -222,13 +188,13 @@ export default function Home() {
             <div className="lg:col-span-4">
               <div className="flex items-center gap-4 mb-6"><span className="slant-mark" aria-hidden /><p className="eyebrow">Leadership</p></div>
               <div className="frame-slant max-w-sm">
-                <div className="frame-media img-frame aspect-[4/4.8] border border-slate-100 bg-slate-50">
+                <div className="frame-media img-frame rounded-2xl aspect-[4/4.8] border border-slate-100 bg-slate-50">
                   <Image src={DIRECTOR_IMAGE} alt="Dr. Kiran Badgujar, Director of Aureole Process Equipment" fill className="object-cover object-top" sizes="(max-width: 1024px) 100vw, 30vw" />
                 </div>
               </div>
               <div className="mt-5 max-w-sm border-t border-slate-100 pt-5">
                 <p className="font-sans text-xl font-semibold tracking-tight text-aureole-slate">Dr. Kiran Badgujar</p>
-                <p className="mt-1 text-[10px] font-black uppercase tracking-[0.2em] text-aureole-blue">Director</p>
+                <p className="mt-1 text-[13px] font-medium text-aureole-blue">Director</p>
               </div>
             </div>
             <div className="lg:col-span-8 lg:pt-8">
@@ -240,10 +206,10 @@ export default function Home() {
                   Our journey began as a visionary dream and evolved into a thriving reality. With over 27 years of industry experience, we continue to focus on innovation, reliability and long-term trust with every piece of equipment we deliver.
                 </p>
               </div>
-              <div className="mt-10 grid sm:grid-cols-3 gap-px bg-slate-100 border border-slate-100 max-w-3xl">
+              <div className="mt-10 grid max-w-3xl gap-4 sm:grid-cols-3">
                 {[{ k: "Focus", v: "Quality & reliability" }, { k: "Approach", v: "Application-led engineering" }, { k: "Commitment", v: "Long-term customer trust" }].map((item) => (
-                  <div key={item.k} className="bg-white px-6 py-5">
-                    <p className="text-[9px] font-black uppercase tracking-[0.2em] text-slate-400">{item.k}</p>
+                  <div key={item.k} className="rounded-2xl border border-slate-100 bg-[#F8FBFE] px-6 py-5">
+                    <p className="text-[13px] font-medium text-slate-400">{item.k}</p>
                     <p className="mt-2 text-[14px] font-bold text-aureole-slate leading-snug">{item.v}</p>
                   </div>
                 ))}
@@ -254,7 +220,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="bg-white border-y border-slate-100/80">
+      <section className="bg-white">
         <div className="wrap py-16 lg:py-20">
           <Reveal className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between mb-10">
             <div>

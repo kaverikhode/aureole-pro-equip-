@@ -31,7 +31,7 @@ export default function EnquiryForm({ product = "" }: { product?: string }) {
   }
 
   const mail = `mailto:${SITE.email}?subject=${encodeURIComponent("Website enquiry")}`;
-  const L = "mb-2 block text-[10px] font-black font-heading uppercase tracking-[0.18em] text-slate-500";
+  const L = "mb-2 block text-[13px] font-medium text-slate-500";
   return (
     <form onSubmit={onSubmit} noValidate className="grid gap-5">
       <div className="grid gap-5 sm:grid-cols-2">

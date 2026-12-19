@@ -27,7 +27,7 @@ export default function Industries() {
                   <div className="img-frame aspect-[4/3]">
                     <Image src={ind.image} alt={ind.name} fill className="object-cover transition duration-500 group-hover:scale-[1.02]" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" />
                     <div className="absolute inset-0 bg-gradient-to-t from-aureole-slate/55 via-transparent to-transparent" />
-                    <span className="absolute left-4 top-4 bg-white/95 px-3 py-1.5 text-[9px] font-black tracking-[0.16em] text-aureole-slate">0{i + 1}</span>
+                    <span className="absolute left-4 top-4 bg-white/95 px-3 py-1.5 text-[13px] font-medium text-aureole-slate">0{i + 1}</span>
                   </div>
                   <div className="p-6">
                     <h3 className="font-sans text-xl font-semibold tracking-tight text-aureole-slate">{ind.name}</h3>

@@ -31,15 +31,15 @@ export default function ProductPage({ params }: Props) {
       <section className="py-16 lg:py-20 bg-white">
         <div className="wrap grid gap-10 lg:grid-cols-12 items-start">
           <div className="lg:col-span-6">
-            <div className="img-frame bg-aureole-surface border border-slate-100 g-top">
+            <div className="img-frame rounded-2xl bg-aureole-surface border border-slate-100">
               <div className="relative aspect-[4/3]">
-                <Image src={p.image} alt={p.name} fill className="object-contain p-8" sizes="(max-width: 1024px) 100vw, 50vw" priority />
+                <Image src={p.image} alt={p.name} fill className="object-cover" sizes="(max-width: 1024px) 100vw, 50vw" priority />
               </div>
             </div>
-            <div className="grid grid-cols-3 gap-px bg-slate-100 border border-t-0 border-slate-100">
+            <div className="grid grid-cols-3 gap-3 mt-3">
               {[{ k: "Category", v: p.category }, { k: "Manufacturer", v: "Aureole" }, { k: "Supply", v: "India & Export" }].map((m) => (
-                <div key={m.k} className="bg-white px-4 py-4">
-                  <p className="text-[9px] font-black uppercase tracking-[0.18em] text-slate-400">{m.k}</p>
+                <div key={m.k} className="rounded-2xl border border-slate-100 bg-[#F8FBFE] px-4 py-4">
+                  <p className="text-[13px] font-medium text-slate-400">{m.k}</p>
                   <p className="mt-1 text-[13px] font-bold text-aureole-slate">{m.v}</p>
                 </div>
               ))}
@@ -51,7 +51,7 @@ export default function ProductPage({ params }: Props) {
             <p className="mt-6 text-[15px] font-medium leading-relaxed text-slate-500">{p.summary}</p>
 
             <div className="mt-8 border-t border-slate-100 pt-7">
-              <h3 className="text-[10px] font-black font-heading uppercase tracking-[0.2em] text-aureole-slate">Typical Applications</h3>
+              <h3 className="text-[13px] font-medium text-aureole-slate">Typical Applications</h3>
               <ul className="mt-4 grid sm:grid-cols-2 gap-3">
                 {p.applications.map((a) => (
                   <li key={a} className="flex items-start gap-3 text-[14px] text-slate-600"><CheckCircle2 className="h-4 w-4 shrink-0 text-aureole-blue mt-0.5" aria-hidden />{a}</li>
@@ -78,12 +78,12 @@ export default function ProductPage({ params }: Props) {
             <h2 className="font-sans text-3xl sm:text-4xl font-semibold tracking-tight leading-[1.1] text-aureole-slate">Discuss your <span className="gt">requirement.</span></h2>
             <p className="mt-5 text-[15px] font-medium leading-relaxed text-slate-500 max-w-md">Share application details, capacity and operating needs. We will respond with the right configuration.</p>
             <div className="mt-8 space-y-5 border-t border-slate-200 pt-6 text-[14px]">
-              <div><p className="text-[10px] font-black uppercase tracking-[0.16em] text-slate-400">Phone</p><a className="mt-1 block font-semibold text-aureole-slate hover:text-aureole-cyan" href={SITE.phoneHref}>{SITE.phone}</a></div>
-              <div><p className="text-[10px] font-black uppercase tracking-[0.16em] text-slate-400">Email</p><a className="mt-1 block font-semibold text-aureole-slate hover:text-aureole-cyan break-all" href={`mailto:${SITE.email}`}>{SITE.email}</a></div>
+              <div><p className="text-[13px] font-medium text-slate-400">Phone</p><a className="mt-1 block font-semibold text-aureole-slate hover:text-[#0079ac]" href={SITE.phoneHref}>{SITE.phone}</a></div>
+              <div><p className="text-[13px] font-medium text-slate-400">Email</p><a className="mt-1 block font-semibold text-aureole-slate hover:text-[#0079ac] break-all" href={`mailto:${SITE.email}`}>{SITE.email}</a></div>
             </div>
           </div>
           <div className="lg:col-span-7">
-            <div className="bg-white border border-slate-100 p-6 sm:p-8 g-top">
+            <div className="rounded-2xl bg-white border border-slate-100 p-6 sm:p-8">
               <EnquiryForm product={p.slug} />
             </div>
           </div>
@@ -98,7 +98,7 @@ export default function ProductPage({ params }: Props) {
                 <div className="flex items-center gap-4 mb-4"><span className="slant-mark" aria-hidden /><p className="eyebrow">Related Products</p></div>
                 <h2 className="font-sans text-2xl sm:text-3xl font-semibold tracking-tight leading-[1.1] text-aureole-slate">More in {p.category.toLowerCase()}</h2>
               </div>
-              <Link href="/products" className="text-[10px] font-black font-heading uppercase tracking-[0.16em] text-aureole-slate hover:text-aureole-cyan">View all</Link>
+              <Link href="/products" className="text-[13px] font-medium text-aureole-slate hover:text-[#0079ac]">View all</Link>
             </div>
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{related.map((r, i) => <ProductCard key={r.slug} p={r} index={i} />)}</div>
           </div>
