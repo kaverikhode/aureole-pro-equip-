@@ -1,81 +1,51 @@
 "use client";
 import Link from "next/link";
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { useRef } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+
 import Reveal, { RevealItem, RevealStagger } from "@/components/Reveal";
 import { ABOUT_IMAGE, CAPABILITIES, CLIENTS, DIRECTOR_IMAGE, INDUSTRIES, PRODUCTS, SITE } from "@/lib/data";
 
 const WHY = ["Application-led engineering", "Controlled manufacturing", "Quality-driven execution", "Application-specific configurations", "Long-term service support"];
-const HERO_CHAMBERS = [PRODUCTS[5], PRODUCTS[0], PRODUCTS[1], PRODUCTS[2]].filter(Boolean);
+// Hero images: left, centre (larger), right. Change the slugs to show other products.
+const HERO_PRODUCTS = ["vertical-autoclave", "sterilizer", "horizontal-autoclave"].map((slug) => PRODUCTS.find((p) => p.slug === slug)!).filter(Boolean);
 
 export default function Home() {
   const featured = PRODUCTS[0];
   const rest = PRODUCTS.slice(1);
   const heroRef = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
-  const [heroIdx, setHeroIdx] = useState(0);
-  useEffect(() => {
-    if (reduce || HERO_CHAMBERS.length < 2) return;
-    const t = setInterval(() => setHeroIdx((i) => (i + 1) % HERO_CHAMBERS.length), 3200);
-    return () => clearInterval(t);
-  }, [reduce]);
-  const heroChamber = HERO_CHAMBERS[heroIdx] || PRODUCTS[5];
 
   return (
     <>
-      <section ref={heroRef} className="relative overflow-hidden" style={{ background: "radial-gradient(circle at 8% 8%, rgba(0,121,172,0.12), transparent 30%), radial-gradient(circle at 92% 16%, rgba(0,121,172,0.09), transparent 30%), linear-gradient(180deg,#f7fbfe 0%,#ffffff 52%,#edf7fc 100%)" }}>
-        <div className="pointer-events-none absolute inset-0" aria-hidden>
-          <div className="absolute -left-28 top-8 h-80 w-80 rounded-full bg-[#0079ac]/10 blur-3xl hero-drift" />
-          <div className="absolute -right-20 bottom-0 h-80 w-80 rounded-full bg-[#005f87]/10 blur-3xl hero-drift-slow" />
-          <div className="absolute inset-0 opacity-[0.22]" style={{ backgroundImage: "radial-gradient(rgba(0,121,172,0.18) 1px, transparent 1px)", backgroundSize: "30px 30px" }} />
-        </div>
+      <section ref={heroRef} className="relative overflow-hidden bg-white">
         <div className="wrap relative">
-          <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center min-h-[min(76vh,700px)] pt-4 pb-12 lg:pt-6 lg:pb-16">
-            <div className="lg:col-span-6 max-w-2xl">
-              <motion.h1 initial={reduce ? false : { opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.04, ease: [0.22, 1, 0.36, 1] }} className="group font-sans font-bold tracking-tight text-[#001730] max-w-[820px] cursor-default" style={{ fontSize: "clamp(2.75rem, 5.5vw, 4.85rem)", lineHeight: 1.05 }}>
-                <span className="block transition-all duration-500 ease-out group-hover:-translate-y-0.5 group-hover:text-[#0079ac]">Precision-built equipment for</span>
-                <span className="mt-2 block bg-gradient-to-r from-[#0079ac] to-[#005f87] bg-clip-text text-transparent transition-all duration-500 ease-out group-hover:from-[#2b91bd] group-hover:to-[#0079ac]">Pharma Processing.</span>
-              </motion.h1>
+          <div className="mx-auto max-w-[900px] pt-16 text-center sm:pt-20 lg:pt-24">
+            <motion.h1 initial={reduce ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }} className="font-display font-semibold tracking-[-0.04em] text-[#001529]" style={{ fontSize: "clamp(2.8rem, 7vw, 5.75rem)", lineHeight: 1 }}>
+              Sterility, <span className="text-[#0079ac]">engineered.</span>
+            </motion.h1>
+          </div>
 
-              <motion.div initial={reduce ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.65, delay: 0.16, ease: [0.22, 1, 0.36, 1] }} className="mt-9 flex flex-wrap items-center gap-4">
-                <Link href="/products" className="inline-flex items-center rounded-lg px-7 py-3.5 text-[14px] font-medium text-white bg-[#0079ac] shadow-[0_10px_24px_-12px_rgba(0,121,172,.55)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#005f87]">
-                  Explore products
-                </Link>
-                <Link href="/contact" className="inline-flex items-center rounded-lg px-7 py-3.5 text-[14px] font-medium text-[#0079ac] border border-[#0079ac]/20 bg-white/75 backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#0079ac]/50 hover:bg-white">
-                  Contact us
-                </Link>
-              </motion.div>
+          <div className="mx-auto mt-12 max-w-[1160px] lg:mt-14">
+            <div className="grid grid-cols-2 items-end gap-3 rounded-t-[28px] bg-[#EEF6FC] px-4 pt-8 sm:gap-5 sm:px-8 sm:pt-10 lg:grid-cols-[1fr_1.35fr_1fr] lg:px-10 lg:pt-12">
+              {HERO_PRODUCTS.map((p, i) => (
+                <motion.div
+                  key={p.slug}
+                  initial={reduce ? false : { opacity: 0, y: 24 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.8, delay: 0.15 + i * 0.1, ease: [0.22, 1, 0.36, 1] }}
+                  className={i === 1 ? "col-span-2 row-start-1 lg:col-span-1 lg:row-start-auto" : ""}
+                >
+                  <Link href={`/products/${p.slug}`} className="group block">
+                    <div className={`relative overflow-hidden rounded-2xl bg-white ${i === 1 ? "aspect-[4/3]" : "aspect-square"}`}>
+                      <Image src={p.image} alt={p.name} fill priority className="object-contain p-[8%] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]" sizes="(max-width: 1024px) 50vw, 440px" />
+                    </div>
+                    <p className="py-4 text-center font-display text-[14px] font-medium text-[#001529] transition-colors group-hover:text-[#0079ac] sm:text-[15px]">{p.name}</p>
+                  </Link>
+                </motion.div>
+              ))}
             </div>
-
-            <motion.div initial={reduce ? false : { opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.16, ease: [0.22, 1, 0.36, 1] }} className="lg:col-span-6 relative">
-              <div className="relative mx-auto max-w-[660px] lg:ml-auto lg:mr-0">
-                <div className="absolute left-1/2 top-[9%] h-[72%] w-[78%] -translate-x-1/2 rounded-t-full bg-[linear-gradient(180deg,#0b3a63_0%,#012845_58%,#001a30_100%)] shadow-[0_30px_80px_-24px_rgba(0,24,48,.7)]" aria-hidden />
-                <div className="absolute left-1/2 top-[15%] h-[60%] w-[62%] -translate-x-1/2 rounded-t-full border-t border-l border-r border-white/25" aria-hidden />
-                <div className="relative aspect-[5/4] lg:aspect-[4/4.1] max-h-[540px]">
-                  <div className={reduce ? "absolute inset-[7%]" : "absolute inset-[7%] hero-float"}>
-                    <AnimatePresence mode="wait">
-                      <motion.div key={heroChamber.slug} initial={reduce ? false : { opacity: 0, scale: 0.92, y: 22, filter: "blur(12px)" }} animate={{ opacity: 1, scale: 1, y: 0, filter: "blur(0px)" }} exit={reduce ? { opacity: 1 } : { opacity: 0, scale: 1.06, y: -16, filter: "blur(10px)" }} transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }} className="absolute inset-0">
-                        <Image src={heroChamber.image} alt={heroChamber.name} fill priority={heroIdx === 0} className="object-contain object-center drop-shadow-[0_18px_28px_rgba(0,47,74,0.22)]" sizes="(max-width: 1024px) 100vw, 50vw" />
-                      </motion.div>
-                    </AnimatePresence>
-                  </div>
-                  <div className="pointer-events-none absolute bottom-[6%] left-1/2 h-6 w-[55%] -translate-x-1/2 rounded-[100%] bg-[#003f5f]/10 blur-md" aria-hidden />
-                </div>
-                <div className="relative mt-2 flex items-center justify-between gap-4 px-2">
-                  <div>
-                    <p className="text-[11px] font-medium tracking-[0.04em] text-[#0079ac]">Featured equipment</p>
-                    <p className="mt-1 text-[13px] font-medium text-[#001730]">{heroChamber.name}</p>
-                  </div>
-                  <div className="flex items-center gap-1.5">
-                    {HERO_CHAMBERS.map((c, i) => (
-                      <button key={c.slug} type="button" aria-label={c.name} onClick={() => setHeroIdx(i)} className={`h-1.5 rounded-full transition-all duration-300 ${i === heroIdx ? "w-6 bg-[#0079ac]" : "w-1.5 bg-[#0079ac]/25 hover:bg-[#0079ac]/50"}`} />
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </motion.div>
           </div>
         </div>
       </section>
@@ -95,7 +65,6 @@ export default function Home() {
                 <Link href={c.href} className="group block h-full bg-white p-7 hover:bg-aureole-soft transition-all duration-300">
                   <div className="flex items-center justify-between gap-4 mb-8">
                     <span className="text-[10px] font-black font-heading tracking-[0.2em] text-aureole-blue">0{i + 1}</span>
-                    <ArrowUpRight className="h-4 w-4 text-slate-300 group-hover:text-aureole-cyan transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
                   </div>
                   <h3 className="font-sans text-xl font-semibold tracking-tight text-aureole-slate group-hover:text-aureole-blue transition-colors duration-300">{c.title}</h3>
                   <p className="mt-3 text-[14px] leading-relaxed text-slate-500">{c.text}</p>
@@ -134,7 +103,7 @@ export default function Home() {
                     ))}
                   </ul>
                   <div className="mt-8 flex flex-wrap gap-5 items-center">
-                    <Link href={`/products/${featured.slug}`} className="inline-flex items-center gap-2 text-[10px] font-black font-heading uppercase tracking-[0.18em] text-aureole-slate hover:text-aureole-cyan transition-colors">View Details <ArrowRight className="h-4 w-4" aria-hidden /></Link>
+                    <Link href={`/products/${featured.slug}`} className="inline-flex items-center gap-2 text-[10px] font-black font-heading uppercase tracking-[0.18em] text-aureole-slate hover:text-aureole-cyan transition-colors">View Details</Link>
                     <Link href={`/contact?product=${featured.slug}`} className="text-[10px] font-black font-heading uppercase tracking-[0.18em] text-slate-400 hover:text-aureole-slate transition-colors">Enquire</Link>
                   </div>
                 </div>
@@ -155,12 +124,11 @@ export default function Home() {
                         <p className="font-sans text-[15px] font-medium tracking-tight text-aureole-slate group-hover:text-aureole-cyan transition-colors truncate">{p.name}</p>
                         <p className="mt-0.5 text-[10px] font-black uppercase tracking-[0.14em] text-slate-400">{p.category}</p>
                       </div>
-                      <ArrowUpRight className="h-4 w-4 text-slate-300 group-hover:text-aureole-cyan shrink-0 transition-colors" aria-hidden />
                     </Link>
                   ))}
                 </div>
                 <div className="px-6 py-5 border-t border-slate-100">
-                  <Link href="/products" className="inline-flex items-center gap-2 text-[10px] font-black font-heading uppercase tracking-[0.18em] text-aureole-slate hover:text-aureole-cyan transition-colors">Browse full catalog <ArrowRight className="h-4 w-4" aria-hidden /></Link>
+                  <Link href="/products" className="inline-flex items-center gap-2 text-[10px] font-black font-heading uppercase tracking-[0.18em] text-aureole-slate hover:text-aureole-cyan transition-colors">Browse full catalog</Link>
                 </div>
               </div>
             </Reveal>
@@ -280,7 +248,7 @@ export default function Home() {
                   </div>
                 ))}
               </div>
-              <Link href="/about" className="btn-g-o mt-8">Read Full Story <ArrowRight className="h-4 w-4" aria-hidden /></Link>
+              <Link href="/about" className="btn-g-o mt-8">Read Full Story</Link>
             </div>
           </Reveal>
         </div>

@@ -1,6 +1,6 @@
 ﻿import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
+
 import type { Product } from "@/lib/data";
 
 export default function ProductCard({ p, index }: { p: Product; index?: number }) {
@@ -24,7 +24,7 @@ export default function ProductCard({ p, index }: { p: Product; index?: number }
         <p className="mt-3 text-[14px] leading-relaxed text-slate-500 flex-1">{p.summary}</p>
         <div className="mt-6 flex items-center justify-between gap-4 border-t border-slate-100 pt-4">
           <Link href={`/products/${p.slug}`} className="inline-flex items-center gap-2 text-[10px] font-black font-heading uppercase tracking-[0.18em] text-aureole-slate hover:text-aureole-cyan transition-colors">
-            View details <ArrowUpRight className="h-4 w-4" aria-hidden />
+            View details
           </Link>
           <Link href={`/contact?product=${p.slug}`} className="text-[10px] font-black font-heading uppercase tracking-[0.16em] text-slate-400 hover:text-aureole-slate transition-colors">Enquire</Link>
         </div>

@@ -1,6 +1,6 @@
 ﻿import Link from "next/link";
 import Image from "next/image";
-import { MapPin, Phone, Mail, ArrowUpRight } from "lucide-react";
+import { MapPin, Phone, Mail } from "lucide-react";
 import { PRODUCTS, SITE, LOGO } from "@/lib/data";
 
 export default function Footer() {
@@ -39,7 +39,7 @@ export default function Footer() {
                 ))}
                 <li className="pt-2">
                   <Link href="/products" className="inline-flex items-center gap-2 text-[13px] font-semibold text-[#0079ac] hover:text-aureole-slate transition-colors">
-                    View all products <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
+                    View all products
                   </Link>
                 </li>
               </ul>

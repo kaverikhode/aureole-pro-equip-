@@ -9,7 +9,8 @@ export const SITE = {
   email: "info@aureoleproequip.com",
   maps: "https://www.google.com/maps/search/?api=1&query=Malegaon+MIDC+Sinnar+Nashik+422113",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://aureoleproequip.com",
-  remoteImages: "https://aureoleproequip.com/images",
+  // Images are stored in /public/images (run `npm run images` once to download them).
+  remoteImages: "/images",
 };
 
 export type Product = {

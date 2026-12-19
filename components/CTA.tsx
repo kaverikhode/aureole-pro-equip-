@@ -1,5 +1,5 @@
 ﻿import Link from "next/link";
-import { Phone, ArrowRight } from "lucide-react";
+import { Phone } from "lucide-react";
 import { SITE } from "@/lib/data";
 
 export default function CTA({ title = "Need the right equipment for your process?", sub = "Share your application and requirements. Our team will recommend a suitable configuration." }: { title?: string; sub?: string }) {
@@ -16,7 +16,7 @@ export default function CTA({ title = "Need the right equipment for your process
           </div>
           <div className="lg:col-span-5 lg:flex lg:flex-col lg:items-start lg:pl-8">
             <div className="flex flex-wrap gap-4">
-              <Link href="/contact" className="btn-g">Request a Quote <ArrowRight className="h-4 w-4" aria-hidden /></Link>
+              <Link href="/contact" className="btn-g">Request a Quote</Link>
               <a href={SITE.phoneHref} className="inline-flex items-center gap-3 border border-white/25 px-7 py-3.5 text-[10px] font-black font-heading uppercase tracking-[0.2em] text-white transition duration-300 hover:border-aureole-accent hover:text-aureole-accent">
                 <Phone className="h-4 w-4" aria-hidden />{SITE.phone}
               </a>

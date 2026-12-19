@@ -2,7 +2,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
 import PageHead from "@/components/PageHead";
 import EnquiryForm from "@/components/EnquiryForm";
 import ProductCard from "@/components/ProductCard";
@@ -64,7 +64,7 @@ export default function ProductPage({ params }: Props) {
             </div>
 
             <div className="mt-8 flex flex-wrap gap-4">
-              <Link href={`/contact?product=${p.slug}`} className="btn-g">Enquire About This Product <ArrowRight className="h-4 w-4" aria-hidden /></Link>
+              <Link href={`/contact?product=${p.slug}`} className="btn-g">Enquire About This Product</Link>
               <Link href="/products" className="btn-g-o">All Products</Link>
             </div>
           </div>

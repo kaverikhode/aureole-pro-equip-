@@ -24,6 +24,7 @@ const config: Config = {
         heading: ["var(--font-poppins)", "Poppins", "ui-sans-serif", "system-ui", "sans-serif"],
         questrial: ["var(--font-poppins)", "Poppins", "sans-serif"],
         bebas: ["var(--font-poppins)", "Poppins", "sans-serif"],
+        display: ["var(--font-display)", "Plus Jakarta Sans", "var(--font-poppins)", "sans-serif"],
       },
       boxShadow: {
         card: "0 10px 30px -12px rgba(0,21,41,.18)",
